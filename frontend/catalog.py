@@ -12,8 +12,9 @@ def normalize(text):
 
 
 class Catalog:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, *, development_previews=False):
         self.root = root
+        self.development_previews = development_previews
         entries = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
         entries.extend(
             {"id": f"letter-{letter.lower()}", "title": letter, "category": "Alphabet",
@@ -58,12 +59,19 @@ class Catalog:
             return {}
         lesson = dict(base, asset={}, instructions=[], reference="")
         review = self.reviewed.get(entry_id, {})
-        if isinstance(review, dict) and review.get("reviewed") is True:
+        if not isinstance(review, dict):
+            return lesson
+        technical = review.get("reviewStatus") == "technical-non-asl"
+        if review.get("reviewed") is True and not technical and review.get("reviewStatus") != "pending-human-review":
             instructions = review.get("instructions", [])
             if isinstance(instructions, list):
                 lesson["instructions"] = [line for line in instructions if isinstance(line, str)]
             lesson["reference"] = str(review.get("practiceReference") or "")
             lesson["asset"] = self.asset(review)
+        elif self.development_previews:
+            asset = self.asset(review)
+            if asset:
+                lesson["asset"] = dict(asset, developmentPreview=True, technical=technical)
         return lesson
 
     def search(self, query, alphabet=None):

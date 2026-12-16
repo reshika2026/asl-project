@@ -12,6 +12,9 @@ ColumnLayout {
     readonly property var clip: clips[clipIndex] || ({})
     readonly property bool isFrames: clip.kind === "frames"
     readonly property bool isVideo: clip.kind === "video"
+    readonly property int currentFrame: isFrames
+        ? Math.min(clip.frames.length - 1, Math.floor(framePosition * clip.fps / 1000)) : 0
+    readonly property bool trackingGap: !!clip.gapFrames && clip.gapFrames.includes(currentFrame + 1)
     readonly property bool failed: (isVideo && media.error !== MediaPlayer.NoError) ||
                                    (isFrames && frame.status === Image.Error)
     readonly property bool loading: (isVideo && media.mediaStatus === MediaPlayer.LoadingMedia) ||
@@ -80,9 +83,14 @@ ColumnLayout {
             clipIndex = 0
             Qt.callLater(continueWhenReady)
         } else {
-            if (isFrames) framePosition = 0
-            else media.stop()
-            play()
+            if (isFrames) {
+                framePosition = 0
+                resumeNext = true
+                Qt.callLater(continueWhenReady)
+            } else {
+                media.stop()
+                play()
+            }
         }
     }
 
@@ -96,6 +104,13 @@ ColumnLayout {
             player.lastTick = now
             if (player.framePosition >= player.duration) player.advance()
         }
+    }
+
+    Status {
+        Layout.fillWidth: true
+        visible: !!player.clip.developmentPreview
+        title: player.clip.technical ? "Technical articulation preview · Non-ASL" : "Unreviewed motion preview"
+        message: player.clip.technical ? "For inspecting the avatar rig." : "Check tracking, handshape, and timing against the authorized reference."
     }
 
     Rectangle {
@@ -126,16 +141,14 @@ ColumnLayout {
             retainWhileLoading: true
             cache: false
             fillMode: Image.PreserveAspectFit
-            source: player.isFrames ? player.clip.frames[
-                Math.min(player.clip.frames.length - 1, Math.floor(player.framePosition * player.clip.fps / 1000))
-            ] : ""
+            source: player.isFrames ? player.clip.frames[player.currentFrame] : ""
             onStatusChanged: { if (status === Image.Error) player.pause() }
         }
         ColumnLayout {
             anchors.centerIn: parent
             width: Math.min(390, parent.width - 32)
             spacing: 10
-            visible: player.failed || player.loading || (!player.isFrames && !player.isVideo)
+            visible: player.trackingGap || player.failed || player.loading || (!player.isFrames && !player.isVideo)
             Rectangle {
                 Layout.alignment: Qt.AlignHCenter
                 width: 49
@@ -154,14 +167,15 @@ ColumnLayout {
                 horizontalAlignment: Text.AlignHCenter
                 role: "section"
                 color: "#F7F1FF"
-                text: player.failed ? "Clip could not play" : player.loading ? "Loading demonstration…"
+                text: player.trackingGap ? "Tracking gap" : player.failed ? "Clip could not play" : player.loading ? "Loading demonstration…"
                       : "Demonstration unavailable"
             }
             Copy {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
                 color: Theme.stageText
-                text: player.failed ? "Check that the local asset is readable and uses a compatible format."
+                text: player.trackingGap ? "The source pose could not be reconstructed for this frame."
+                      : player.failed ? "Check that the local asset is readable and uses a compatible format."
                       : player.loading ? "" : "A reviewed teaching clip is needed for " + player.subject + "."
                 visible: text !== ""
             }

@@ -31,10 +31,10 @@ class Controller(QObject):
     _stop = Signal(int, bool)
 
     def __init__(self, data, *, assets=None, frame_factories=None, speech_input=None,
-                 scheduler=None):
+                 scheduler=None, development_previews=False):
         super().__init__()
         here = Path(__file__).resolve().parent
-        self.catalog = Catalog(assets or here / "assets")
+        self.catalog = Catalog(assets or here / "assets", development_previews=development_previews)
         self._notice = self.catalog.error
         self._db = None
         self._accounts = None

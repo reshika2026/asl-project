@@ -10,6 +10,7 @@ ColumnLayout {
         return studio.lesson(shell.lessonId)
     }
     readonly property bool assessed: studio.practiceAvailable && !!lesson.reference
+    readonly property bool development: !!lesson.asset?.developmentPreview
     readonly property bool split: width >= Theme.split
     function takeFocus() { heading.takeFocus() }
     spacing: 17
@@ -26,7 +27,7 @@ ColumnLayout {
         Item { Layout.fillWidth: true }
         StudioButton {
             objectName: "saveLesson"
-            visible: !page.practice
+            visible: !page.practice && !page.development
             enabled: studio.storageAvailable
             readonly property bool saved: {
                 let version = page.shell.libraryVersion
@@ -53,7 +54,7 @@ ColumnLayout {
             Layout.preferredWidth: page.practice ? 1 : 2
             Layout.alignment: Qt.AlignTop
             spacing: 11
-            Copy { role: "section"; text: page.practice ? "Reference clip" : "Watch the demonstration" }
+            Copy { role: "section"; text: page.development ? "Inspect the avatar" : page.practice ? "Reference clip" : "Watch the demonstration" }
             Player {
                 Layout.fillWidth: true
                 subject: "“" + (page.lesson.title || "this lesson") + "”"
@@ -66,10 +67,10 @@ ColumnLayout {
             Layout.preferredWidth: 1
             Layout.alignment: Qt.AlignTop
             spacing: 11
-            Copy { role: "section"; text: page.practice ? "Your camera" : "Signing instructions" }
+            Copy { role: "section"; text: page.development ? "Review details" : page.practice ? "Your camera" : "Signing instructions" }
             Loader {
                 Layout.fillWidth: true
-                sourceComponent: page.practice ? preview : instructions
+                sourceComponent: page.development ? reviewDetails : page.practice ? preview : instructions
             }
         }
     }
@@ -96,6 +97,12 @@ ColumnLayout {
                     message: modelData.guidance || ""
                 }
             }
+        }
+    }
+    Component {
+        id: reviewDetails
+        Status {
+            message: "Pause and seek to inspect finger separation, palm orientation and overlap."
         }
     }
     Component {

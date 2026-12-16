@@ -4,6 +4,8 @@ The shell starts in `frontend/__main__.py`. `Controller` exposes Qt properties, 
 
 ## Media and catalog
 
+See the [avatar authoring guide](avatar/README.md) for offline extraction, rig editing, transparent PNG export, development preview, and review.
+
 Put reviewed clips under `frontend/assets/` and create `frontend/assets/teaching.json`. Keys match IDs in `catalog.json` or `letter-a` through `letter-z`. The shipped catalog contains English browsing labels and meanings. It has no finalized teaching assets.
 
 ```json
