@@ -1,0 +1,108 @@
+{
+  "system": {
+    "cpu_count": 12,
+    "offline_verified": true,
+    "rss_memory_mb": 396.7
+  },
+  "model_a": {
+    "test_samples": 4758,
+    "accuracy": 0.996,
+    "macro_precision": 0.9961,
+    "macro_recall": 0.9961,
+    "macro_f1": 0.9961,
+    "top_confused_pairs": [
+      {
+        "true": "T",
+        "pred": "U",
+        "count": 3
+      },
+      {
+        "true": "A",
+        "pred": "M",
+        "count": 2
+      },
+      {
+        "true": "N",
+        "pred": "M",
+        "count": 2
+      },
+      {
+        "true": "A",
+        "pred": "I",
+        "count": 1
+      },
+      {
+        "true": "F",
+        "pred": "I",
+        "count": 1
+      },
+      {
+        "true": "G",
+        "pred": "H",
+        "count": 1
+      },
+      {
+        "true": "G",
+        "pred": "M",
+        "count": 1
+      },
+      {
+        "true": "I",
+        "pred": "E",
+        "count": 1
+      },
+      {
+        "true": "Q",
+        "pred": "P",
+        "count": 1
+      },
+      {
+        "true": "R",
+        "pred": "X",
+        "count": 1
+      }
+    ],
+    "unknown_sign_far": {
+      "0.6": 0.874,
+      "0.8": 0.744,
+      "0.9": 0.628
+    },
+    "onnx_max_prob_diff": 7e-07,
+    "latency_pytorch_cpu": {
+      "mean_ms": 0.2177,
+      "p95_ms": 0.3752,
+      "throughput_fps": 4594.3
+    },
+    "latency_onnx_cpu": {
+      "mean_ms": 0.0475,
+      "p95_ms": 0.0527,
+      "throughput_fps": 21041.1
+    },
+    "latency_features_plus_onnx": {
+      "mean_ms": 0.3749,
+      "p95_ms": 0.5932,
+      "throughput_fps": 2667.4
+    }
+  },
+  "model_b": {
+    "test_samples": 15,
+    "classes": [
+      "IDLE",
+      "J",
+      "Z"
+    ],
+    "accuracy": 0.9333,
+    "macro_f1": 0.9327,
+    "onnx_max_prob_diff": 1e-07,
+    "latency_pytorch_cpu": {
+      "mean_ms": 3.6416,
+      "p95_ms": 4.4945,
+      "throughput_fps": 274.6
+    },
+    "latency_onnx_cpu": {
+      "mean_ms": 0.3655,
+      "p95_ms": 0.3942,
+      "throughput_fps": 2735.7
+    }
+  }
+}
