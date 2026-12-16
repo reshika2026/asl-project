@@ -18,12 +18,22 @@ def make_engine(controller):
     return engine
 
 
+def _backend_ports():
+    try:
+        from src.integration.signroom_adapters import build_backend_ports
+
+        repo_root = Path(__file__).resolve().parent.parent
+        return build_backend_ports(repo_root)
+    except Exception:
+        return {}
+
+
 def main():
     app = QGuiApplication(sys.argv)
     app.setOrganizationName("ASL Project")
     app.setApplicationName("Signroom")
     data = Path(QStandardPaths.writableLocation(QStandardPaths.AppLocalDataLocation))
-    controller = Controller(data)
+    controller = Controller(data, **_backend_ports())
     engine = make_engine(controller)
     if not engine.rootObjects():
         controller.close()

@@ -2,6 +2,15 @@ opencv-python
 mediapipe==0.10.14
 numpy
 pandas
+scipy
 scikit-learn
 joblib
 pyttsx3
+torch
+pytest
+symspellpy
+rapidfuzz
+vosk
+sounddevice
+
+

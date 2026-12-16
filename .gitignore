@@ -1,5 +1,10 @@
 venv/
 __pycache__/
+.pytest_cache/
 data/asl_alphabet_train/
 data/asl_alphabet_test/
+data/SignAlphaSet/
+data/processed/
+data/asl_phrases.db
+models/vosk-model*
 *.pyc
