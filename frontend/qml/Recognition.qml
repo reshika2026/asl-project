@@ -20,12 +20,20 @@ ColumnLayout {
         target: studio
         function onWordResult(event) {
             if (event.committed !== undefined) {
+                if (event.committed.startsWith(page.snapshot)) {
+                    var delta = event.committed.slice(page.snapshot.length)
+                    if (delta.length > 0) {
+                        page.shell.messageDraft = page.shell.messageDraft + delta
+                    }
+                }
                 page.snapshot = event.committed
-                page.committed = page.snapshot.startsWith(page.acceptedPrefix)
-                    ? page.snapshot.slice(page.acceptedPrefix.length).trimStart() : ""
             }
             page.partial = event.partial ?? page.partial
-            page.suggestions = event.suggestions ?? page.suggestions
+            if (event.suggestions && event.suggestions.length > 0 && page.shell.messageDraft.trim().length > 0) {
+                page.suggestions = studio.suggestWords(page.shell.messageDraft)
+            } else if (page.shell.messageDraft.trim().length === 0) {
+                page.suggestions = []
+            }
         }
     }
 
@@ -135,32 +143,21 @@ ColumnLayout {
                 Layout.fillWidth: true
                 title: studio.wordAvailable ? (studio.cameraStatus || "Fingerspelling ready") : "Continuous recognition unavailable"
                 message: studio.wordAvailable
-                    ? ([page.committed, page.partial ? "In progress: " + page.partial : ""].filter(Boolean).join("\n")
-                       || "Recognized text will appear here.")
+                    ? (page.partial ? "Signing letter: " + page.partial
+                       : "Sign letters to form words directly below.")
                     : "You can still type, edit, copy, and speak a message."
             }
             Flow {
                 Layout.fillWidth: true
                 spacing: 6
-                visible: page.committed.length > 0
-                StudioButton {
-                    text: "Add recognized text"
-                    onClicked: {
-                        editor.appendText(page.committed)
-                        page.acceptedPrefix = page.snapshot
-                        page.committed = ""
-                        page.suggestions = []
-                    }
-                }
+                visible: page.suggestions.length > 0
                 Repeater {
                     model: page.suggestions
                     StudioButton {
                         required property string modelData
-                        text: "Add “" + modelData + "”"
+                        text: "Use “" + modelData + "”"
                         onClicked: {
-                            editor.appendText(modelData)
-                            page.acceptedPrefix = page.snapshot
-                            page.committed = ""
+                            editor.replaceLastWord(modelData)
                             page.suggestions = []
                         }
                     }
@@ -175,7 +172,7 @@ ColumnLayout {
                     objectName: "messageEditor"
                     width: parent.width
                     Accessible.name: "Editable message"
-                    placeholderText: "Type or edit your message here"
+                    placeholderText: "Sign letters or type your message here"
                     padding: 14
                     font.family: Theme.family
                     font.pixelSize: 17
@@ -184,15 +181,41 @@ ColumnLayout {
                     wrapMode: TextEdit.WordWrap
                     selectByMouse: true
                     text: page.shell.messageDraft
+                    Component.onCompleted: text = page.shell.messageDraft
+                    Connections {
+                        target: page.shell
+                        function onMessageDraftChanged() {
+                            if (editor.text !== page.shell.messageDraft) {
+                                editor.text = page.shell.messageDraft
+                                editor.cursorPosition = editor.length
+                            }
+                        }
+                    }
                     onTextChanged: {
-                        page.shell.messageDraft = text
+                        if (page.shell.messageDraft !== text) {
+                            page.shell.messageDraft = text
+                        }
                         page.copied = false
+                        page.suggestions = studio.suggestWords(text)
                     }
                     KeyNavigation.tab: speakButton
-                    function appendText(value) {
-                        text = text && !/\s$/.test(text) ? text + " " + value : text + value
+                    function replaceLastWord(value) {
+                        var updated = /\S+$/.test(text) ? text.replace(/\S+$/, value) : (text + value)
+                        text = updated + " "
                         cursorPosition = length
                         forceActiveFocus()
+                    }
+                    function addSpace() {
+                        if (text.length > 0 && !/\s$/.test(text)) {
+                            text = text + " "
+                        }
+                        cursorPosition = length
+                    }
+                    function backspaceChar() {
+                        if (text.length > 0) {
+                            text = text.slice(0, text.length - 1)
+                        }
+                        cursorPosition = length
                     }
                     background: Rectangle {
                         color: Theme.surface
@@ -205,6 +228,27 @@ ColumnLayout {
             Flow {
                 Layout.fillWidth: true
                 spacing: 7
+                StudioButton {
+                    objectName: "wordSpace"
+                    text: "Space"
+                    enabled: editor.text.length > 0 && !/\s$/.test(editor.text)
+                    onClicked: editor.addSpace()
+                }
+                StudioButton {
+                    objectName: "wordBackspace"
+                    text: "Backspace"
+                    enabled: editor.text.length > 0
+                    onClicked: editor.backspaceChar()
+                }
+                StudioButton {
+                    objectName: "wordClear"
+                    text: "Clear"
+                    enabled: editor.text.length > 0
+                    onClicked: {
+                        editor.text = ""
+                        page.suggestions = []
+                    }
+                }
                 StudioButton {
                     id: speakButton
                     objectName: "speakMessage"

@@ -19,6 +19,7 @@ class StabilizerConfig:
     min_agreement: int = 7
     min_confidence: float = 0.90
     min_tracking_score: float = 0.50
+    unknown_reset_frames: int = 3
     idle_label: str = "IDLE"
 
 
@@ -38,11 +39,13 @@ class RecognitionStabilizer:
         self._buffer: deque[str] = deque(maxlen=self.config.buffer_size)
         self._last_committed: str | None = None
         self._released: bool = True
+        self._unknown_streak: int = 0
 
     def reset(self) -> None:
         self._buffer.clear()
         self._last_committed = None
         self._released = True
+        self._unknown_streak = 0
 
     def update(
         self,
@@ -55,11 +58,16 @@ class RecognitionStabilizer:
         if not tracking_valid or tracking_score < self.config.min_tracking_score or label is None:
             self._buffer.clear()
             self._released = True
+            self._unknown_streak = 0
             return StabilizedOutput(RecognitionState.NO_HAND, None, None, 0.0)
 
         if confidence < self.config.min_confidence:
-            self._buffer.clear()
-            return StabilizedOutput(RecognitionState.UNKNOWN, None, None, confidence)
+            self._unknown_streak += 1
+            if self._unknown_streak >= self.config.unknown_reset_frames:
+                self._buffer.clear()
+            return StabilizedOutput(RecognitionState.UNKNOWN, label, None, confidence)
+
+        self._unknown_streak = 0
 
         if label == self.config.idle_label:
             self._buffer.clear()

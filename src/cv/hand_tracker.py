@@ -34,13 +34,12 @@ class HandTracker:
             min_tracking_confidence=min_tracking_confidence,
         )
 
-    def process_bgr(self, bgr_frame: np.ndarray, flip_horizontal: bool = True) -> HandDetection | None:
-        """Process a BGR image and return the primary hand detection, if found."""
-        if bgr_frame is None:
+    def process_rgb(self, rgb_frame: np.ndarray, flip_horizontal: bool = False) -> HandDetection | None:
+        """Process an RGB uint8 image and return the primary hand detection, if found."""
+        if rgb_frame is None:
             return None
-        frame = cv2.flip(bgr_frame, 1) if flip_horizontal else bgr_frame
-        rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-        res = self._hands.process(rgb)
+        frame = cv2.flip(rgb_frame, 1) if flip_horizontal else rgb_frame
+        res = self._hands.process(frame)
         if not res.multi_hand_landmarks:
             return None
 
@@ -60,6 +59,13 @@ class HandTracker:
             score=score,
             raw_landmarks=raw_lm,
         )
+
+    def process_bgr(self, bgr_frame: np.ndarray, flip_horizontal: bool = True) -> HandDetection | None:
+        """Process a BGR image and return the primary hand detection, if found."""
+        if bgr_frame is None:
+            return None
+        rgb = cv2.cvtColor(bgr_frame, cv2.COLOR_BGR2RGB)
+        return self.process_rgb(rgb, flip_horizontal=flip_horizontal)
 
     def close(self) -> None:
         self._hands.close()

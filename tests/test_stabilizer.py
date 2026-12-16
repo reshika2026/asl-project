@@ -49,3 +49,17 @@ def test_stabilizer_rejects_low_confidence_and_poor_tracking():
     no_hand = stab.update("C", 0.99, tracking_valid=False)
     assert no_hand.state == RecognitionState.NO_HAND
     assert no_hand.committed is None
+
+
+def test_stabilizer_tolerates_brief_single_frame_dip():
+    stab = RecognitionStabilizer(
+        StabilizerConfig(buffer_size=4, min_agreement=4, min_confidence=0.80, unknown_reset_frames=3)
+    )
+    for _ in range(3):
+        assert stab.update("A", 0.90).committed is None
+    # One noisy low-confidence frame shouldn't wipe out the 3 good frames
+    assert stab.update("A", 0.50).state == RecognitionState.UNKNOWN
+    # 4th good frame still confirms
+    out = stab.update("A", 0.90)
+    assert out.state == RecognitionState.CONFIRMED
+    assert out.committed == "A"

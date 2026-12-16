@@ -105,6 +105,7 @@ class Controller(QObject):
         self._letter = ""
         self._camera_status = ""
         self._feedback = {}
+        self._word_corrector = None
         self._thread.start()
 
     def _set_notice(self, value):
@@ -332,6 +333,22 @@ class Controller(QObject):
     @Slot(str)
     def copy(self, text):
         QGuiApplication.clipboard().setText(text)
+
+    @Slot(str, result="QVariantList")
+    def suggestWords(self, text):
+        stripped = text.rstrip()
+        if not stripped or text.endswith(" "):
+            return []
+        last_word = stripped.split()[-1]
+        if not last_word.isalpha():
+            return []
+        try:
+            if self._word_corrector is None:
+                from src.fingerspelling.word_builder import WordCorrector
+                self._word_corrector = WordCorrector()
+            return self._word_corrector.suggest_word(last_word, max_suggestions=3)
+        except Exception:
+            return []
 
     @Property(str, notify=cameraChanged)
     def cameraStatus(self):
