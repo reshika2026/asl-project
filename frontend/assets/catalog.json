@@ -1,0 +1,72 @@
+[
+  {
+    "id": "hello",
+    "title": "Hello",
+    "category": "Greetings",
+    "meaning": "Start an everyday conversation.",
+    "kind": "Phrase"
+  },
+  {
+    "id": "thank-you",
+    "title": "Thank you",
+    "category": "Politeness",
+    "meaning": "Express appreciation.",
+    "kind": "Phrase"
+  },
+  {
+    "id": "how-are-you",
+    "title": "How are you?",
+    "category": "Greetings",
+    "meaning": "Ask someone how they are doing.",
+    "kind": "Phrase"
+  },
+  {
+    "id": "help",
+    "title": "Can you help me?",
+    "category": "Getting help",
+    "meaning": "Ask someone for assistance.",
+    "kind": "Phrase"
+  },
+  {
+    "id": "your-name",
+    "title": "What is your name?",
+    "category": "Introductions",
+    "meaning": "Ask someone their name.",
+    "kind": "Phrase"
+  },
+  {
+    "id": "goodbye",
+    "title": "Goodbye",
+    "category": "Greetings",
+    "meaning": "End a conversation.",
+    "kind": "Phrase"
+  },
+  {
+    "id": "please",
+    "title": "Please",
+    "category": "Politeness",
+    "meaning": "Make a polite request.",
+    "kind": "Word"
+  },
+  {
+    "id": "sorry",
+    "title": "Sorry",
+    "category": "Politeness",
+    "meaning": "Offer an apology.",
+    "kind": "Word"
+  },
+  {
+    "id": "yes",
+    "title": "Yes",
+    "category": "Everyday words",
+    "meaning": "Respond affirmatively.",
+    "kind": "Word"
+  },
+  {
+    "id": "no",
+    "title": "No",
+    "category": "Everyday words",
+    "meaning": "Respond negatively.",
+    "kind": "Word"
+  }
+]
