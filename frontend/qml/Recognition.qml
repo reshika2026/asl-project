@@ -6,6 +6,7 @@ ColumnLayout {
     id: page
     required property var shell
     property bool words: false
+    property bool translator: false
     property string committed: ""
     property string snapshot: ""
     property string acceptedPrefix: ""
@@ -40,8 +41,9 @@ ColumnLayout {
     PageTitle {
         id: heading
         Layout.fillWidth: true
-        title: page.words ? "Word Mode" : "Letter Recognition"
+        title: page.words ? "Word Mode" : page.translator ? "Word Translator" : "Letter Recognition"
         subtitle: page.words ? "Fingerspell a message, review the text, and speak when ready."
+                             : page.translator ? "Sign full ASL words in front of the camera to translate and speak them."
                              : "Sign one letter at a time and read the camera’s current candidate."
     }
     GridLayout {
@@ -69,8 +71,8 @@ ColumnLayout {
             CameraPane {
                 id: capture
                 Layout.fillWidth: true
-                mode: page.words ? "words" : "letters"
-                analyze: page.words ? studio.wordAvailable : studio.letterAvailable
+                mode: page.words ? "words" : page.translator ? "word_translator" : "letters"
+                analyze: page.words ? studio.wordAvailable : page.translator ? studio.wordTranslatorAvailable : studio.letterAvailable
                 onStartedChanged: {
                     page.cameraStarted = started
                     if (page.words && started) {
@@ -86,6 +88,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 role: "muted"
                 text: page.words ? "Keep your signing hand in frame. Review the captured text before speaking."
+                      : page.translator ? "Perform each full-word sign clearly inside the camera frame."
                       : "Hold a single handshape in good light. The static baseline covers A–I and K–Y."
             }
         }
@@ -95,7 +98,8 @@ ColumnLayout {
         id: letters
         ColumnLayout {
             spacing: 10
-            Copy { role: "section"; text: "Recognized letter" }
+            readonly property bool modeReady: page.translator ? studio.wordTranslatorAvailable : studio.letterAvailable
+            Copy { role: "section"; text: page.translator ? "Translated word" : "Recognized letter" }
             Panel {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 182
@@ -103,23 +107,25 @@ ColumnLayout {
                 Copy {
                     anchors.centerIn: parent
                     text: studio.letter || "—"
-                    Accessible.name: studio.letter ? "Recognized letter " + studio.letter : "No letter"
+                    Accessible.name: studio.letter ? (page.translator ? "Translated word " : "Recognized letter ") + studio.letter : "None"
                     font.family: "Georgia"
-                    font.pixelSize: 91
+                    font.pixelSize: page.translator && studio.letter.length > 3 ? 52 : 91
                 }
             }
             Status {
                 Layout.fillWidth: true
-                title: !studio.letterAvailable ? "Recognition unavailable"
+                title: !modeReady ? (page.translator ? "Word Translator unavailable" : "Recognition unavailable")
                     : page.cameraStarted ? (studio.cameraStatus || "Starting camera…") : "Waiting for camera"
-                message: !studio.letterAvailable ? "Install the project’s baseline recognition dependencies to enable static letters."
-                    : "Movement-based letters J and Z require a dynamic recognizer."
+                message: !modeReady ? (page.translator ? "Train models/model_d.pt on word clips to enable Word Translator."
+                                                       : "Install the project’s baseline recognition dependencies to enable static letters.")
+                    : (page.translator ? "Trained isolated-word signs are recognized from 30-frame motion clips."
+                                       : "Movement-based letters J and Z require a dynamic recognizer.")
             }
             Flow {
                 Layout.fillWidth: true
                 spacing: 8
                 StudioButton {
-                    text: studio.speaking ? "Stop speech" : "Speak letter"
+                    text: studio.speaking ? "Stop speech" : (page.translator ? "Speak word" : "Speak letter")
                     enabled: studio.speaking || (studio.voiceAvailable && !!studio.letter)
                     onClicked: studio.speaking ? studio.stopSpeech() : studio.speak(studio.letter)
                 }

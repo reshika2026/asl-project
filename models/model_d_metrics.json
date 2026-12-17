@@ -1,0 +1,15 @@
+{
+  "num_sequences": 150,
+  "seq_len": 30,
+  "feature_dim": 173,
+  "classes": [
+    "HELLO",
+    "HELP",
+    "IDLE",
+    "NO",
+    "THANKS",
+    "YES"
+  ],
+  "accuracy": 1.0,
+  "macro_f1": 1.0
+}

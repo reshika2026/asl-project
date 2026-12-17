@@ -1,14 +1,17 @@
 import numpy as np
 from PySide6.QtGui import QImage
 
+from src.features.dynamic_features import DYNAMIC_FEATURE_DIM
 from src.features.static_features import STATIC_FEATURE_DIM
 from src.integration.signroom_adapters import (
     Mode3LetterSession,
     Mode4WordSession,
+    WordTranslatorSession,
     build_backend_ports,
     qimage_to_mirrored_rgb,
 )
 from src.models.mlp_static import StaticSignMLP, save_model_a
+from src.models.tcn_dynamic import DynamicSignTCN, save_dynamic_tcn
 from src.reliability.stabilizer import StabilizerConfig
 
 
@@ -54,3 +57,22 @@ def test_build_backend_ports_and_sessions_with_mock_model(tmp_path):
         assert res_w["suggestions"] == []
     finally:
         word_sess.close()
+
+
+def test_build_backend_ports_discovers_model_d_word_translator(tmp_path):
+    models_dir = tmp_path / "models"
+    models_dir.mkdir()
+    classes = ["HELLO", "IDLE", "YES"]
+    model_d = DynamicSignTCN(num_classes=len(classes), input_dim=DYNAMIC_FEATURE_DIM)
+    save_dynamic_tcn(models_dir / "model_d.pt", model_d, classes=classes, seq_len=30)
+
+    ports = build_backend_ports(tmp_path)
+    assert "word_translator" in ports["frame_factories"]
+
+    blank = QImage(32, 32, QImage.Format.Format_RGB888)
+    blank.fill(0)
+    wt: WordTranslatorSession = ports["frame_factories"]["word_translator"]("")
+    try:
+        assert wt.process(blank, 0) == {"state": "No hand detected", "letter": ""}
+    finally:
+        wt.close()

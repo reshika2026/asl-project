@@ -1,5 +1,6 @@
 """Adapters connecting Phase 1-4 backend services to Signroom's Qt Controller ports."""
 
+from collections import deque
 from pathlib import Path
 import threading
 import numpy as np
@@ -7,7 +8,8 @@ from PySide6.QtCore import QObject, Signal
 from PySide6.QtGui import QImage
 
 from src.cv.hand_tracker import HandTracker
-from src.models.mode3_letter_recognition import Mode3LetterRecognizer
+from src.features.dynamic_features import extract_dynamic_sequence
+from src.models.mode3_letter_recognition import DynamicLetterPredictor, Mode3LetterRecognizer
 from src.models.mode4_fingerspelling import Mode4Fingerspeller
 from src.reliability.stabilizer import RecognitionState, StabilizerConfig
 
@@ -139,6 +141,101 @@ class Mode4WordSession:
         self.tracker.close()
 
 
+class WordTranslatorSession:
+    """FrameSession adapter for Word Translator using Model D (isolated dynamic words)."""
+
+    def __init__(
+        self,
+        model_d_path: str | Path = "models/model_d.pt",
+        min_confidence: float = 0.25,
+        streak_frames: int = 1,
+        hold_frames: int = 25,
+    ) -> None:
+        self.tracker = HandTracker(min_detection_confidence=0.7, min_tracking_confidence=0.7)
+        self.predictor = DynamicLetterPredictor(model_d_path)
+        self.min_confidence = min_confidence
+        self.streak_frames = streak_frames
+        self.hold_frames = hold_frames
+        seq_len = self.predictor.seq_len
+        self._lm_buf: deque[np.ndarray | None] = deque(maxlen=seq_len)
+        self._hand_buf: deque[str | None] = deque(maxlen=seq_len)
+        self._ts_buf: deque[float] = deque(maxlen=seq_len)
+        self._streak_label: str | None = None
+        self._streak_count: int = 0
+        self._active_word: str = ""
+        self._hold_remaining: int = 0
+
+    def process(self, image: QImage, timestamp_us: int) -> dict:
+        rgb = qimage_to_mirrored_rgb(image)
+        det = self.tracker.process_rgb(rgb, flip_horizontal=False)
+        ts_sec = float(timestamp_us) / 1_000_000.0
+        if det is None:
+            self._lm_buf.clear()
+            self._hand_buf.clear()
+            self._ts_buf.clear()
+            self._streak_label = None
+            self._streak_count = 0
+            self._active_word = ""
+            self._hold_remaining = 0
+            return {"state": "No hand detected", "letter": ""}
+
+        self._lm_buf.append(det.landmarks)
+        self._hand_buf.append(det.handedness)
+        self._ts_buf.append(ts_sec)
+
+        if self._hold_remaining > 0:
+            self._hold_remaining -= 1
+            if self._hold_remaining == 0:
+                self._active_word = ""
+
+        if len(self._lm_buf) < self._lm_buf.maxlen:
+            return {
+                "state": f"Collecting motion ({len(self._lm_buf)}/{self._lm_buf.maxlen})",
+                "letter": self._active_word,
+            }
+
+        seq_feats = extract_dynamic_sequence(self._lm_buf, self._hand_buf, self._ts_buf)
+        pred = self.predictor.predict_sequence(seq_feats)
+
+        if pred.label == "IDLE":
+            self._streak_label = None
+            self._streak_count = 0
+            return {"state": "Idle / neutral hand", "letter": self._active_word}
+
+        if pred.confidence < self.min_confidence:
+            self._streak_label = None
+            self._streak_count = 0
+            return {
+                "state": f"Low confidence: {pred.label} ({pred.confidence * 100:.0f}%)",
+                "letter": self._active_word,
+            }
+
+        if pred.label == self._streak_label:
+            self._streak_count += 1
+        else:
+            self._streak_label = pred.label
+            self._streak_count = 1
+
+        if self._streak_count >= self.streak_frames:
+            self._active_word = pred.label
+            self._hold_remaining = self.hold_frames
+            return {
+                "state": f"Translated ({pred.confidence * 100:.0f}%)",
+                "letter": self._active_word,
+            }
+
+        return {
+            "state": f"Hold sign: {pred.label} ({pred.confidence * 100:.0f}%)",
+            "letter": self._active_word,
+        }
+
+    def finish(self) -> dict:
+        return {}
+
+    def close(self) -> None:
+        self.tracker.close()
+
+
 class VoskSpeechInput(QObject):
     """Non-blocking offline microphone STT adapter matching Controller's speech_input port."""
 
@@ -188,6 +285,7 @@ def build_backend_ports(repo_root: str | Path = ".") -> dict:
     model_a = root / "models" / "model_a.pt"
     model_b = root / "models" / "model_b.pt"
     model_c = root / "models" / "model_c.pt"
+    model_d = root / "models" / "model_d.pt"
     vosk_dir = root / "models" / "vosk-model-small-en-us-0.15"
 
     frame_factories: dict = {}
@@ -196,6 +294,8 @@ def build_backend_ports(repo_root: str | Path = ".") -> dict:
         c_arg = model_c if model_c.is_file() else None
         frame_factories["letters"] = lambda _target: Mode3LetterSession(model_a, b_arg)
         frame_factories["words"] = lambda _target: Mode4WordSession(model_a, b_arg, c_arg)
+    if model_d.is_file():
+        frame_factories["word_translator"] = lambda _target: WordTranslatorSession(model_d)
 
     speech_input = VoskSpeechInput(vosk_dir) if vosk_dir.is_dir() else None
     return {
