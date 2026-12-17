@@ -57,13 +57,14 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+2"; enabled: window.inWorkspace; onActivated: window.go("show") }
     Shortcut { sequence: "Ctrl+3"; enabled: window.inWorkspace; onActivated: window.go("letters") }
     Shortcut { sequence: "Ctrl+4"; enabled: window.inWorkspace; onActivated: window.go("words") }
+    Shortcut { sequence: "Ctrl+5"; enabled: window.inWorkspace; onActivated: window.go("word_translator") }
     Shortcut {
         sequence: "F6"
         enabled: window.inWorkspace
         onActivated: {
             if (window.route === "settings") settings.forceActiveFocus()
             else {
-                let active = window.route === "show" ? 1 : window.route === "letters" ? 2 : window.route === "words" ? 3 : 0
+                let active = window.route === "show" ? 1 : window.route === "letters" ? 2 : window.route === "words" ? 3 : window.route === "word_translator" ? 4 : 0
                 navRepeater.itemAt(active).forceActiveFocus()
             }
         }
@@ -109,7 +110,8 @@ ApplicationWindow {
                         {name: "Learn", route: "learn", icon: "learn"},
                         {name: "Show a Sign", route: "show", icon: "show"},
                         {name: "Letter Recognition", route: "letters", icon: "letter"},
-                        {name: "Word Mode", route: "words", icon: "word"}
+                        {name: "Word Mode", route: "words", icon: "word"},
+                        {name: "Word Translator", route: "word_translator", icon: "show"}
                     ]
                     StudioButton {
                         required property var modelData
@@ -180,7 +182,8 @@ ApplicationWindow {
                         sourceComponent: ({
                             welcome: welcomeScreen, account: accountScreen,
                             learn: libraryScreen, lesson: lessonScreen, practice: practiceScreen,
-                            show: showScreen, letters: letterScreen, words: wordScreen, settings: settingsScreen
+                            show: showScreen, letters: letterScreen, words: wordScreen,
+                            word_translator: wordTranslatorScreen, settings: settingsScreen
                         })[window.route]
                         onLoaded: {
                             if (!studio.reducedMotion) {
@@ -204,6 +207,7 @@ ApplicationWindow {
     Component { id: showScreen; ShowSign { shell: window } }
     Component { id: letterScreen; Recognition { shell: window } }
     Component { id: wordScreen; Recognition { shell: window; words: true } }
+    Component { id: wordTranslatorScreen; Recognition { shell: window; translator: true } }
     Component {
         id: settingsScreen
         Settings {

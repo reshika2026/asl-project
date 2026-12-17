@@ -184,6 +184,10 @@ class Controller(QObject):
         return "words" in self._modes
 
     @Property(bool, constant=True)
+    def wordTranslatorAvailable(self):
+        return "word_translator" in self._modes
+
+    @Property(bool, constant=True)
     def letterAvailable(self):
         return "letters" in self._modes
 
@@ -425,7 +429,7 @@ class Controller(QObject):
             self.cameraChanged.emit()
         elif self._mode == "words":
             self.wordResult.emit(result)
-        elif self._mode == "letters" and self.autoSpeak:
+        elif self._mode in ("letters", "word_translator") and self.autoSpeak:
             if self._letter and self._letter != self._last_spoken:
                 self.speak(self._letter)
                 self._last_spoken = self._letter

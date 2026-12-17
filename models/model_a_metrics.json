@@ -1,5 +1,5 @@
 {
-  "num_samples": 23787,
+  "num_samples": 24001,
   "num_classes": 25,
   "classes": [
     "A",
@@ -29,9 +29,9 @@
     "Y"
   ],
   "feature_dim": 94,
-  "rf_baseline_accuracy": 0.9960067255149222,
-  "rf_baseline_macro_f1": 0.9959663850965609,
-  "model_a_accuracy": 0.9960067255149222,
-  "model_a_macro_f1": 0.9960953545472938,
-  "model_a_mean_confidence": 0.9983737468719482
+  "rf_baseline_accuracy": 0.9962507810872735,
+  "rf_baseline_macro_f1": 0.9963791916334637,
+  "model_a_accuracy": 0.9966673609664654,
+  "model_a_macro_f1": 0.996897870322122,
+  "model_a_mean_confidence": 0.9981223344802856
 }

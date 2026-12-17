@@ -4,6 +4,7 @@ __pycache__/
 data/asl_alphabet_train/
 data/asl_alphabet_test/
 data/SignAlphaSet/
+data/ASL_dynamic/
 data/processed/
 data/asl_phrases.db
 models/vosk-model*
