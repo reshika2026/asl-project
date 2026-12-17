@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420">
+  <g transform="rotate(-12 170 196)">
+    <rect x="58" y="84" width="224" height="258" rx="28" fill="#231932"/>
+    <rect x="58" y="75" width="224" height="258" rx="28" fill="#7154A0"/>
+    <rect x="79" y="96" width="182" height="216" rx="19" fill="none" stroke="#A88DCE" stroke-width="2"/>
+  </g>
+  <g transform="rotate(8 286 212)">
+    <rect x="150" y="68" width="264" height="301" rx="31" fill="#231932"/>
+    <rect x="150" y="57" width="264" height="301" rx="31" fill="#EBE1FC"/>
+    <rect x="173" y="80" width="218" height="255" rx="19" fill="#F7F2FF"/>
+    <path d="M240 190v-45a9 9 0 0 1 18 0v36h5v-55a9 9 0 0 1 18 0v55h5v-47a9 9 0 0 1 18 0v52h5v-33a9 9 0 0 1 18 0v68c0 29-19 48-47 48-19 0-32-9-42-23l-24-36a10 10 0 0 1 16-12l10 11Z" fill="#7154A0"/>
+    <path d="M240 210c13-5 24 1 29 14" fill="none" stroke="#D4BEF3" stroke-width="4" stroke-linecap="round"/>
+    <path d="M251 300h61" stroke="#D4BEF3" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="M364 101h56a14 14 0 0 1 14 14v33a14 14 0 0 1-14 14h-31l-19 13v-13h-6a14 14 0 0 1-14-14v-33a14 14 0 0 1 14-14Z" fill="#AF92E2"/>
+  <g fill="#2F2348"><circle cx="375" cy="132" r="4"/><circle cx="392" cy="132" r="4"/><circle cx="409" cy="132" r="4"/></g>
+</svg>

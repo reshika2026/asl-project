@@ -1,7 +1,10 @@
 """Exercise the rendered Windows QML application using isolated local data."""
+from datetime import datetime
 import json
 import tempfile
 from pathlib import Path
+from string import ascii_lowercase
+import sys
 from time import monotonic, sleep
 
 from PySide6.QtCore import QPoint, Qt, qInstallMessageHandler
@@ -15,7 +18,7 @@ from frontend.controller import Controller
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run():
+def run(screenshots=ROOT / "screenshots"):
     messages = []
     qInstallMessageHandler(lambda _, context, message: messages.append(message))
     app = QGuiApplication([])
@@ -33,7 +36,7 @@ def run():
                 app.processEvents()
                 sleep(0.01)
 
-        def item(name):
+        def item(name, *, required=True):
             def walk(node):
                 if node.objectName() == name and node.isVisible():
                     return node
@@ -44,7 +47,7 @@ def run():
                 return None
 
             result = walk(window.contentItem())
-            assert result is not None, (name, messages)
+            assert result is not None or not required, (name, messages)
             return result
 
         def click(name):
@@ -61,7 +64,7 @@ def run():
         def capture(name):
             image = window.grabWindow()
             assert not image.isNull()
-            assert image.save(str(ROOT / "screenshots" / f"{name}.png"))
+            assert image.save(str(screenshots / f"{name}.png"))
 
         def credentials(password, email="learner@example.test"):
             item("accountEmail").setProperty("text", email)
@@ -70,7 +73,9 @@ def run():
         try:
             wait(600)
             assert window.property("route") == "welcome"
-            assert item("welcomeGreeting").property("text") == "Welcome to Signroom"
+            assert "SignaLingua" in window.title()
+            assert item("getStarted").height() >= 60
+            capture("00-signalingua-welcome")
             assert item("getStarted").hasActiveFocus()
             key(Qt.Key.Key_2, Qt.KeyboardModifier.ControlModifier)
             assert window.property("route") == "welcome"
@@ -94,17 +99,78 @@ def run():
             click("submitAccount")
             assert window.property("route") == "learn"
             assert item("pageHeading").hasActiveFocus()
-            capture("01-learn")
+            hour = datetime.now().hour
+            period = "morning" if hour < 12 else "afternoon" if hour < 18 else "evening"
+            assert item("pageHeading").property("text") == f"Good {period}, Local Learner."
+            for section in ("Pathways", "Alphabet"):
+                assert sum(child.objectName().startswith("lesson-")
+                           for child in item(f"featured-{section}").childItems()) == 6
+            assert item("lesson-please").property("caption") == "Coming soon"
+            assert item("lesson-letter-a").property("monogram")
+            assert item("library-Revision", required=False) is None
+            QTest.mouseMove(window, QPoint(8, 8))
+            wait()
+            capture("09-signalingua-discover-refined")
+            click("libraryStartHello")
+            assert window.property("route") == "lesson"
+            assert window.property("lessonId") == "hello"
+            key(Qt.Key.Key_Escape)
+            click("libraryViewAll-Pathways")
+            assert window.property("libraryTab") == "Pathways"
+            assert item("lesson-goodbye")
+            click("libraryTopic-Politeness")
+            assert item("lesson-please")
+            assert item("lesson-goodbye", required=False) is None
+            click("lesson-please")
+            assert window.property("lessonId") == "please"
+            assert item("playerStatus").isVisible()
+            assert not controller.lesson("please")["asset"]
+            key(Qt.Key.Key_Escape)
+            click("library-Alphabet")
+            assert item("lesson-letter-z")
+            click("library-Discover")
+            item("libraryViewAll-Alphabet").forceActiveFocus()
+            key(Qt.Key.Key_Space)
+            assert window.property("libraryTab") == "Alphabet"
+            click("library-Discover")
+            window.resize(800, 830)
+            QTest.mouseMove(window, QPoint(8, 8))
+            wait()
+            capture("10-signalingua-discover-compact")
+            window.resize(800, 690)
+            wait()
+            assert item("featured-Pathways").property("columns") == 3
+            assert item("lesson-please").property("caption") == "Coming soon"
+            item("lesson-letter-f").forceActiveFocus()
+            wait()
+            assert item("lesson-letter-f").mapToScene(item("lesson-letter-f").boundingRect().bottomRight()).y() <= window.height()
+            key(Qt.Key.Key_Space)
+            assert window.property("lessonId") == "letter-f"
+            assert item("playerPlay").isEnabled()
+            key(Qt.Key.Key_Escape)
+            window.resize(1320, 870)
+            wait()
             key(Qt.Key.Key_F6)
             assert item("nav-learn").hasActiveFocus()
             click("librarySearch")
             QTest.keyClick(window, Qt.Key.Key_Z)
             wait()
             assert item("lesson-letter-z")
+            key(Qt.Key.Key_Tab)
+            assert item("libraryClear").hasActiveFocus()
+            key(Qt.Key.Key_Space)
+            assert item("librarySearch").hasActiveFocus()
+            assert not window.property("search")
+            QTest.keyClick(window, Qt.Key.Key_Z)
             key(Qt.Key.Key_Escape)
             click("lesson-hello")
             assert window.property("route") == "lesson"
-            assert item("playerStatus").property("text") == "Demonstration unavailable"
+            assert item("prototypeReviewStatus").property("warning")
+            lesson_ids = [f"letter-{letter}" for letter in ascii_lowercase]
+            lesson_ids += ["hello", "thank-you", "sorry", "yes", "no"]
+            for lesson_id in lesson_ids:
+                asset = controller.lesson(lesson_id)["asset"]
+                assert asset["unreviewedPrototype"] and asset["frames"], lesson_id
             capture("02-lesson")
             click("saveLesson")
             assert controller.isSaved("hello")
@@ -113,7 +179,6 @@ def run():
             assert item("lesson-hello")
             click("library-History")
             assert item("lesson-hello")
-            click("library-Revision")
             assert controller.library("Revision", "") == []
             click("library-Saved")
             click("lesson-hello")
@@ -128,7 +193,9 @@ def run():
             key(Qt.Key.Key_Return)
             capture("04-show-a-sign")
             assert controller.lookup("THANK YOU!")["id"] == "thank-you"
-            assert item("playerStatus").property("text") == "Demonstration unavailable"
+            assert item("prototypeReviewStatus").property("warning")
+            assert controller.lookup("Thank you")["asset"]["unreviewedPrototype"]
+            assert not controller.lookup("Goodbye")["asset"]
             assert controller.lookup("Uncatalogued expression") == {}
             assert controller.fingerspell("Hello").get("error")
             click("nav-letters")
@@ -338,10 +405,28 @@ def verify_media(temporary, wait):
                 break
         assert player().property("failed")
         assert get("playerStatus").property("text") == "Clip could not play"
+
+        # The second screen using Player stacks on narrower windows. Its
+        # transport must remain reachable by keyboard in the shared viewport.
+        window.resize(800, 620)
+        window.setProperty("route", "show")
+        window.setProperty("prompt", "Hello")
+        wait(250)
+        activate("findExpression")
+        assert player().property("ready")
+        get("playerPlay").forceActiveFocus()
+        wait(220)
+        play_button = get("playerPlay")
+        assert play_button.hasActiveFocus()
+        assert play_button.mapToScene(play_button.boundingRect().bottomRight()).y() <= window.height()
+        activate("playerPlay")
+        assert player().property("playing")
     finally:
         delete(engine)
         controller.close()
 
 
 if __name__ == "__main__":
-    run()
+    screenshots = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "screenshots"
+    screenshots.mkdir(parents=True, exist_ok=True)
+    run(screenshots)

@@ -1,0 +1,182 @@
+{
+  "source": {
+    "member": "ASL_dynamic/K/K_clip2.avi",
+    "frame": 11,
+    "side": "right",
+    "baselineFrameSha256": "ca7828372242a3124ccbf663da53ae44621e1bf9200f8049bcc5507e1ec7c30f"
+  },
+  "alternates": [
+    {
+      "member": "ASL_dynamic/K/K_clip5.avi",
+      "frame": 16
+    },
+    {
+      "member": "ASL_dynamic/K/K_clip7.avi",
+      "frame": 63
+    },
+    {
+      "member": "ASL_dynamic/K/K_clip8.avi",
+      "frame": 60
+    }
+  ],
+  "cause": "The fitted thumb appeared upright beside the index and missed the base of the raised middle finger.",
+  "finding": "Brought the thumb toward the middle finger base and preserved the two longer raised fingers.",
+  "disposition": "candidate",
+  "guide": {
+    "digits": {
+      "thumb": {
+        "joints": [
+          [
+            -27,
+            40,
+            17
+          ],
+          [
+            -18,
+            57,
+            27
+          ],
+          [
+            -9,
+            72,
+            31
+          ]
+        ],
+        "imageWeight": 0.52
+      },
+      "middle": {
+        "angles": [
+          1,
+          61,
+          3,
+          -3
+        ],
+        "imageWeight": 0.55
+      }
+    },
+    "contacts": [
+      [
+        "thumb",
+        2.94,
+        "middle",
+        0.35,
+        14.0
+      ]
+    ]
+  },
+  "educationReferences": [
+    "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "https://www.handspeak.com/topic/408/"
+  ],
+  "reviewStatus": "pending-human-review",
+  "interpretation": "Palm-local targets, thumb proportions and hidden depths are reference-guided estimates. Contacts and penetration checks use sampled elliptical pad proxies.",
+  "originalFolder": "../review/letter-k",
+  "before": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        39.5,
+        7.0,
+        7.7
+      ],
+      "index": [
+        40.1,
+        0.5,
+        8.3
+      ],
+      "middle": [
+        66.9,
+        8.0,
+        8.0
+      ],
+      "ring": [
+        93.6,
+        114.3,
+        1.5
+      ],
+      "little": [
+        93.5,
+        107.9,
+        11.8
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.2431,
+      -0.5488,
+      0.7998
+    ],
+    "contacts": [
+      {
+        "digits": [
+          "thumb",
+          "middle"
+        ],
+        "stations": [
+          2.94,
+          0.35
+        ],
+        "measuredCenterDistance": 37.53,
+        "targetCenterDistance": 14.0
+      }
+    ],
+    "projection": {
+      "visibleThumbTipArea": 96.39,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  },
+  "after": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        42.6,
+        26.1,
+        29.4
+      ],
+      "index": [
+        40.1,
+        0.5,
+        8.3
+      ],
+      "middle": [
+        66.5,
+        8.0,
+        8.0
+      ],
+      "ring": [
+        93.6,
+        114.3,
+        1.5
+      ],
+      "little": [
+        93.5,
+        107.9,
+        11.8
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.2431,
+      -0.5488,
+      0.7998
+    ],
+    "contacts": [
+      {
+        "digits": [
+          "thumb",
+          "middle"
+        ],
+        "stations": [
+          2.94,
+          0.35
+        ],
+        "measuredCenterDistance": 15.67,
+        "targetCenterDistance": 14.0
+      }
+    ],
+    "projection": {
+      "visibleThumbTipArea": 107.22,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  }
+}

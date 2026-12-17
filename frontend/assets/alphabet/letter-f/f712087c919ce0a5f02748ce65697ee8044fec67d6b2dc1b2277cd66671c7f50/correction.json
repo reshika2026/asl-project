@@ -1,0 +1,185 @@
+{
+  "source": {
+    "member": "ASL_dynamic/F/F_clip5.avi",
+    "frame": 19,
+    "side": "right",
+    "baselineFrameSha256": "2fcbb64581dd5c6950030326a57686f60094857c23f7179486e5be296aeeb5f5"
+  },
+  "alternates": [
+    {
+      "member": "ASL_dynamic/F/F_clip10.avi",
+      "frame": 62
+    },
+    {
+      "member": "ASL_dynamic/F/F_clip8.avi",
+      "frame": 63
+    }
+  ],
+  "cause": "The source has an index-thumb closure. The independent fit left the two tips separated.",
+  "finding": "Reconstructed the index-thumb closure and retained all three raised fingers.",
+  "disposition": "candidate",
+  "guide": {
+    "palmRotationDegrees": [
+      -5,
+      8,
+      0
+    ],
+    "digits": {
+      "thumb": {
+        "joints": [
+          [
+            -44,
+            35,
+            9
+          ],
+          [
+            -45,
+            56,
+            18
+          ],
+          [
+            -32,
+            67,
+            27
+          ]
+        ],
+        "imageWeight": 0.4
+      },
+      "index": {
+        "angles": [
+          -12,
+          39,
+          97,
+          43
+        ],
+        "imageWeight": 0.45
+      }
+    },
+    "contacts": [
+      [
+        "thumb",
+        2.94,
+        "index",
+        2.94,
+        9.5
+      ]
+    ]
+  },
+  "educationReferences": [
+    "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "https://www.handspeak.com/topic/408/"
+  ],
+  "reviewStatus": "pending-human-review",
+  "interpretation": "Palm-local targets, thumb proportions and hidden depths are reference-guided estimates. Contacts and penetration checks use sampled elliptical pad proxies.",
+  "originalFolder": "../review/letter-f",
+  "before": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        26.5,
+        43.6,
+        80.5
+      ],
+      "index": [
+        33.7,
+        92.7,
+        41.6
+      ],
+      "middle": [
+        22.1,
+        50.3,
+        8.0
+      ],
+      "ring": [
+        22.6,
+        44.6,
+        8.0
+      ],
+      "little": [
+        25.3,
+        44.6,
+        8.0
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.3072,
+      0.2728,
+      0.9117
+    ],
+    "contacts": [
+      {
+        "digits": [
+          "thumb",
+          "index"
+        ],
+        "stations": [
+          2.94,
+          2.94
+        ],
+        "measuredCenterDistance": 23.65,
+        "targetCenterDistance": 9.5
+      }
+    ],
+    "projection": {
+      "visibleThumbTipArea": 92.93,
+      "largestEnclosedSilhouetteHoleArea": 0.05,
+      "areaUnits": "square rig units"
+    }
+  },
+  "after": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        23.4,
+        45.8,
+        49.9
+      ],
+      "index": [
+        37.7,
+        110.2,
+        60.7
+      ],
+      "middle": [
+        22.1,
+        50.3,
+        8.0
+      ],
+      "ring": [
+        22.6,
+        44.6,
+        8.0
+      ],
+      "little": [
+        25.3,
+        44.6,
+        8.0
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.4014,
+      0.1381,
+      0.9054
+    ],
+    "contacts": [
+      {
+        "digits": [
+          "thumb",
+          "index"
+        ],
+        "stations": [
+          2.94,
+          2.94
+        ],
+        "measuredCenterDistance": 10.58,
+        "targetCenterDistance": 9.5
+      }
+    ],
+    "projection": {
+      "visibleThumbTipArea": 93.03,
+      "largestEnclosedSilhouetteHoleArea": 0.1,
+      "areaUnits": "square rig units"
+    }
+  },
+  "surfaceStyle": "anatomical-v2",
+  "baselineRevision": "acf71629edc292f153ca14650699cdbc84d59826964f7d21617939f204dd00bd"
+}

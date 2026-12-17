@@ -309,7 +309,7 @@ class Controller(QObject):
             if letter not in ascii_uppercase:
                 return {"error": "Only A–Z letters can be fingerspelled here."}
             clip = self.catalog.lesson(f"letter-{letter.lower()}")["asset"]
-            if not clip:
+            if not clip or clip.get("unreviewedPrototype"):
                 return {"error": f"This sequence needs a reviewed clip for {letter}."}
             clips.append(clip)
         return {"clips": clips}
@@ -375,7 +375,8 @@ class Controller(QObject):
         self.endFrames(False)
         self._feedback = {}
         self.feedbackChanged.emit()
-        if mode not in self._modes:
+        if mode not in self._modes or (mode == "practice" and lesson_id
+                                      and self.catalog.lesson(lesson_id).get("asset", {}).get("unreviewedPrototype")):
             self._camera_status = "Preview only"
             self.cameraChanged.emit()
             return

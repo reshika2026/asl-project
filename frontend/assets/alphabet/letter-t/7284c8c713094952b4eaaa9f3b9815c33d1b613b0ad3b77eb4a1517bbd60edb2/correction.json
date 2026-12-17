@@ -1,0 +1,169 @@
+{
+  "source": {
+    "member": "ASL_dynamic/T/T_clip10.avi",
+    "frame": 63,
+    "side": "right",
+    "baselineFrameSha256": "a4ac4c337c877fd84c3a777fa4215aeacd8e1adfff01251fc6990b0125b61d7e"
+  },
+  "alternates": [
+    {
+      "member": "ASL_dynamic/T/T_clip3.avi",
+      "frame": 57
+    },
+    {
+      "member": "ASL_dynamic/T/T_clip5.avi",
+      "frame": 48
+    },
+    {
+      "member": "ASL_dynamic/T/T_clip6.avi",
+      "frame": 62
+    },
+    {
+      "member": "ASL_dynamic/T/T_clip8.avi",
+      "frame": 64
+    }
+  ],
+  "cause": "Thumb reach and inferred depth hid the distal thumb below the crossed silhouettes of the folded index and middle.",
+  "finding": "Reconstructed the thumb between index and middle and exposed its tip above the fold from the camera view.",
+  "disposition": "candidate",
+  "guide": {
+    "thumbScale": 1.17,
+    "palmRotationDegrees": [
+      -22,
+      6,
+      0
+    ],
+    "digits": {
+      "thumb": {
+        "joints": [
+          [
+            -25,
+            48,
+            11
+          ],
+          [
+            -22,
+            71,
+            19
+          ],
+          [
+            -13,
+            88,
+            25
+          ]
+        ],
+        "imageWeight": 0.33,
+        "targetWeight": 2.2
+      },
+      "index": {
+        "angles": [
+          -14,
+          60,
+          94,
+          29
+        ],
+        "imageWeight": 0.34
+      },
+      "middle": {
+        "angles": [
+          6,
+          73,
+          97,
+          20
+        ],
+        "imageWeight": 0.52
+      }
+    }
+  },
+  "educationReferences": [
+    "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "https://www.handspeak.com/topic/408/"
+  ],
+  "reviewStatus": "pending-human-review",
+  "interpretation": "Palm-local targets, thumb proportions and hidden depths are reference-guided estimates. Contacts and penetration checks use sampled elliptical pad proxies.",
+  "originalFolder": "../qc-hold/letter-t",
+  "before": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        31.6,
+        10.0,
+        3.8
+      ],
+      "index": [
+        22.5,
+        115.0,
+        48.0
+      ],
+      "middle": [
+        59.4,
+        115.0,
+        10.5
+      ],
+      "ring": [
+        70.4,
+        110.2,
+        1.7
+      ],
+      "little": [
+        55.4,
+        110.8,
+        26.8
+      ]
+    },
+    "palmNormalXYZ": [
+      0.1131,
+      0.4589,
+      0.8813
+    ],
+    "contacts": [],
+    "projection": {
+      "visibleThumbTipArea": 51.94,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  },
+  "after": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        35.9,
+        8.6,
+        24.2
+      ],
+      "index": [
+        47.7,
+        111.4,
+        25.5
+      ],
+      "middle": [
+        91.2,
+        89.9,
+        11.1
+      ],
+      "ring": [
+        70.4,
+        110.2,
+        1.7
+      ],
+      "little": [
+        55.4,
+        110.8,
+        26.8
+      ]
+    },
+    "palmNormalXYZ": [
+      0.0987,
+      0.0796,
+      0.9919
+    ],
+    "contacts": [],
+    "projection": {
+      "visibleThumbTipArea": 100.37,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  },
+  "surfaceStyle": "anatomical-v2",
+  "baselineRevision": "e5774952ca405845903c223f75f46a27f58d99fa3da39ee7484b0d2a62e9c6cc"
+}

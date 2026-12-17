@@ -1,0 +1,244 @@
+{
+  "source": {
+    "member": "ASL_dynamic/O/O_clip3.avi",
+    "frame": 32,
+    "side": "left",
+    "baselineFrameSha256": "93996f7d0a4c1fd825bff57308d69c782fe37c154542b868e3120788881bdba9"
+  },
+  "alternates": [
+    {
+      "member": "ASL_dynamic/O/O_clip10.avi",
+      "frame": 63
+    },
+    {
+      "member": "ASL_dynamic/O/O_clip5.avi",
+      "frame": 57
+    },
+    {
+      "member": "ASL_dynamic/O/O_clip6.avi",
+      "frame": 77
+    },
+    {
+      "member": "ASL_dynamic/O/O_clip8.avi",
+      "frame": 63
+    }
+  ],
+  "cause": "The independent digit fits followed the outline but left the index and middle pads short of the thumb.",
+  "finding": "Rounded the digits into a continuous projected loop and constrained thumb contact with index and middle. Ring and little follow the visible curve behind them.",
+  "disposition": "candidate",
+  "guide": {
+    "digits": {
+      "thumb": {
+        "joints": [
+          [
+            -29,
+            41,
+            17
+          ],
+          [
+            -25,
+            61,
+            27
+          ],
+          [
+            -15,
+            75,
+            37
+          ]
+        ],
+        "imageWeight": 0.35
+      },
+      "index": {
+        "angles": [
+          14,
+          26,
+          85,
+          41
+        ],
+        "imageWeight": 0.5
+      },
+      "middle": {
+        "angles": [
+          17,
+          26,
+          91,
+          40
+        ],
+        "imageWeight": 0.45
+      },
+      "ring": {
+        "angles": [
+          11,
+          30,
+          90,
+          37
+        ],
+        "imageWeight": 0.45
+      },
+      "little": {
+        "angles": [
+          1,
+          37,
+          71,
+          31
+        ],
+        "imageWeight": 0.45
+      }
+    },
+    "contacts": [
+      [
+        "thumb",
+        2.82,
+        "index",
+        2.94,
+        9.5
+      ],
+      [
+        "thumb",
+        2.99,
+        "middle",
+        2.98,
+        10.4
+      ]
+    ]
+  },
+  "educationReferences": [
+    "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "https://www.handspeak.com/topic/408/"
+  ],
+  "reviewStatus": "pending-human-review",
+  "interpretation": "Palm-local targets, thumb proportions and hidden depths are reference-guided estimates. Contacts and penetration checks use sampled elliptical pad proxies.",
+  "originalFolder": "../qc-hold/letter-o",
+  "before": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        44.5,
+        9.0,
+        19.9
+      ],
+      "index": [
+        26.3,
+        87.3,
+        45.9
+      ],
+      "middle": [
+        35.1,
+        101.0,
+        35.3
+      ],
+      "ring": [
+        27.7,
+        95.3,
+        25.9
+      ],
+      "little": [
+        35.9,
+        59.7,
+        35.2
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.8983,
+      0.2319,
+      0.3733
+    ],
+    "contacts": [
+      {
+        "digits": [
+          "thumb",
+          "index"
+        ],
+        "stations": [
+          2.82,
+          2.94
+        ],
+        "measuredCenterDistance": 20.29,
+        "targetCenterDistance": 9.5
+      },
+      {
+        "digits": [
+          "thumb",
+          "middle"
+        ],
+        "stations": [
+          2.99,
+          2.98
+        ],
+        "measuredCenterDistance": 35.8,
+        "targetCenterDistance": 10.4
+      }
+    ],
+    "projection": {
+      "visibleThumbTipArea": 96.29,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  },
+  "after": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        42.8,
+        14.8,
+        23.3
+      ],
+      "index": [
+        21.9,
+        96.4,
+        41.1
+      ],
+      "middle": [
+        37.3,
+        106.4,
+        40.6
+      ],
+      "ring": [
+        31.3,
+        90.8,
+        33.4
+      ],
+      "little": [
+        36.6,
+        60.5,
+        27.9
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.8983,
+      0.2319,
+      0.3733
+    ],
+    "contacts": [
+      {
+        "digits": [
+          "thumb",
+          "index"
+        ],
+        "stations": [
+          2.82,
+          2.94
+        ],
+        "measuredCenterDistance": 10.61,
+        "targetCenterDistance": 9.5
+      },
+      {
+        "digits": [
+          "thumb",
+          "middle"
+        ],
+        "stations": [
+          2.99,
+          2.98
+        ],
+        "measuredCenterDistance": 10.73,
+        "targetCenterDistance": 10.4
+      }
+    ],
+    "projection": {
+      "visibleThumbTipArea": 94.06,
+      "largestEnclosedSilhouetteHoleArea": 213.2,
+      "areaUnits": "square rig units"
+    }
+  }
+}

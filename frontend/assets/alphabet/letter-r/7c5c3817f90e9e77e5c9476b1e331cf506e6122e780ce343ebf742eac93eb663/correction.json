@@ -1,0 +1,266 @@
+{
+  "source": {
+    "member": "ASL_dynamic/R/R_clip5.avi",
+    "frame": 55,
+    "side": "left",
+    "baselineFrameSha256": "2a3affa2a7a314de232604126ca3379b2384b8db74065b003e2af4fa8b4d3bc0"
+  },
+  "alternates": [
+    {
+      "member": "ASL_dynamic/R/R_clip10.avi",
+      "frame": 64
+    },
+    {
+      "member": "ASL_dynamic/R/R_clip2.avi",
+      "frame": 58
+    },
+    {
+      "member": "ASL_dynamic/R/R_clip7.avi",
+      "frame": 68
+    },
+    {
+      "member": "ASL_dynamic/R/R_clip8.avi",
+      "frame": 65
+    }
+  ],
+  "cause": "Independent index and middle fits aligned in projection without a readable crossing and obscured the thumb on the folded digits.",
+  "finding": "Crossed the projected digit paths with the index nearer the camera in the selected palm view and opposed the thumb toward the folded ring finger.",
+  "disposition": "candidate",
+  "guide": {
+    "digits": {
+      "thumb": {
+        "joints": [
+          [
+            -29,
+            38,
+            18
+          ],
+          [
+            -17,
+            57,
+            29
+          ],
+          [
+            0,
+            62,
+            39
+          ]
+        ],
+        "imageWeight": 0.27
+      },
+      "index": {
+        "angles": [
+          16,
+          16,
+          9,
+          -5
+        ],
+        "imageWeight": 0.3
+      },
+      "middle": {
+        "angles": [
+          -15,
+          -1,
+          6,
+          7
+        ],
+        "imageWeight": 0.3
+      },
+      "ring": {
+        "angles": [
+          6,
+          56,
+          109,
+          17
+        ],
+        "imageWeight": 0.7
+      },
+      "little": {
+        "angles": [
+          13,
+          66,
+          93,
+          18
+        ],
+        "imageWeight": 0.7
+      }
+    },
+    "crossing": {
+      "indexStation": 1.02,
+      "middleStation": 0.83,
+      "depth": 14.0,
+      "tipSeparation": 11.0
+    },
+    "contacts": [
+      [
+        "thumb",
+        2.8,
+        "ring",
+        2.55,
+        13.5
+      ],
+      [
+        "index",
+        1.02,
+        "middle",
+        0.83,
+        17.6
+      ]
+    ]
+  },
+  "educationReferences": [
+    "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "https://www.handspeak.com/topic/408/"
+  ],
+  "reviewStatus": "pending-human-review",
+  "interpretation": "Palm-local targets, thumb proportions and hidden depths are reference-guided estimates. Contacts and penetration checks use sampled elliptical pad proxies.",
+  "originalFolder": "../qc-hold/letter-r",
+  "before": {
+    "possiblePenetrationRigUnits": {
+      "thumb/index": 3.41,
+      "thumb/middle": 5.87,
+      "index/middle": 3.73
+    },
+    "jointBendDegrees": {
+      "thumb": [
+        34.1,
+        23.7,
+        20.2
+      ],
+      "index": [
+        16.5,
+        8.0,
+        4.0
+      ],
+      "middle": [
+        20.8,
+        14.4,
+        8.0
+      ],
+      "ring": [
+        49.6,
+        108.3,
+        17.4
+      ],
+      "little": [
+        70.3,
+        75.1,
+        34.9
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.374,
+      0.1953,
+      0.9067
+    ],
+    "contacts": [
+      {
+        "digits": [
+          "thumb",
+          "ring"
+        ],
+        "stations": [
+          2.8,
+          2.55
+        ],
+        "measuredCenterDistance": 37.57,
+        "targetCenterDistance": 13.5
+      },
+      {
+        "digits": [
+          "index",
+          "middle"
+        ],
+        "stations": [
+          1.02,
+          0.83
+        ],
+        "measuredCenterDistance": 11.89,
+        "targetCenterDistance": 17.6
+      }
+    ],
+    "crossing": {
+      "baseOrder": -16.09250902176577,
+      "tipOrder": 8.010088002362558,
+      "indexInFrontAtCrossing": -8.593279538993848
+    },
+    "projection": {
+      "visibleThumbTipArea": 84.9,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  },
+  "after": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        47.6,
+        32.9,
+        26.6
+      ],
+      "index": [
+        40.3,
+        8.0,
+        8.0
+      ],
+      "middle": [
+        22.4,
+        8.0,
+        8.0
+      ],
+      "ring": [
+        54.0,
+        111.3,
+        10.0
+      ],
+      "little": [
+        68.0,
+        64.9,
+        13.6
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.374,
+      0.1953,
+      0.9067
+    ],
+    "contacts": [
+      {
+        "digits": [
+          "thumb",
+          "ring"
+        ],
+        "stations": [
+          2.8,
+          2.55
+        ],
+        "measuredCenterDistance": 14.09,
+        "targetCenterDistance": 13.5
+      },
+      {
+        "digits": [
+          "index",
+          "middle"
+        ],
+        "stations": [
+          1.02,
+          0.83
+        ],
+        "measuredCenterDistance": 19.24,
+        "targetCenterDistance": 17.6
+      }
+    ],
+    "crossing": {
+      "baseOrder": -16.09250902176577,
+      "tipOrder": 19.24166658152878,
+      "indexInFrontAtCrossing": 14.544422957728397
+    },
+    "projection": {
+      "visibleThumbTipArea": 95.24,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  },
+  "surfaceStyle": "anatomical-v2",
+  "baselineRevision": "350b27687b8a910605e69ba7fbd0283c6d43d302a18aa49583ff118ae57fbf4f"
+}

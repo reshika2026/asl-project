@@ -1,4 +1,4 @@
-"""Local catalog and reviewed asset resolution."""
+"""Local catalog and teaching asset resolution."""
 import json
 import re
 from pathlib import Path
@@ -21,24 +21,44 @@ class Catalog:
              "kind": "Letter", "meaning": f"Fingerspell the letter {letter}."}
             for letter in ascii_uppercase
         )
-        manifest = root / "teaching.json"
+        self.manifest = root / "teaching.json"
+        self._manifest_stamp = ()
         self.reviewed = {}
         self.error = ""
-        if manifest.exists():
-            try:
-                raw = json.loads(manifest.read_text(encoding="utf-8"))
+        self.entries = {entry["id"]: entry for entry in entries}
+        self._reload_teaching()
+
+    def _reload_teaching(self):
+        try:
+            stat = self.manifest.stat()
+            stamp = (stat.st_mtime_ns, stat.st_size, stat.st_ino)
+            if stamp != self._manifest_stamp:
+                raw = json.loads(self.manifest.read_text(encoding="utf-8"))
                 if not isinstance(raw, dict):
                     raise ValueError("Expected a map of lesson IDs.")
                 self.reviewed = raw
-            except (OSError, ValueError):
-                self.error = "The teaching manifest could not be read."
-        self.entries = {entry["id"]: entry for entry in entries}
+                self._manifest_stamp = stamp
+                self.error = ""
+        except FileNotFoundError:
+            self.reviewed = {}
+            self._manifest_stamp = ()
+            self.error = ""
+        except (OSError, ValueError):
+            self.reviewed = {}
+            self._manifest_stamp = ()
+            self.error = "The teaching manifest could not be read."
 
     def asset(self, metadata):
         asset = metadata.get("asset", {})
         try:
             kind = asset["type"]
-            path = (self.root / asset["path"]).resolve()
+            path = self.root / asset["path"]
+            if "revision" in asset:
+                revision = asset["revision"]
+                if kind != "frames" or not re.fullmatch(r"[0-9a-f]{64}", revision):
+                    return {}
+                path /= revision
+            path = path.resolve()
             if not path.is_relative_to(self.root.resolve()):
                 return {}
             if kind == "video" and path.is_file():
@@ -57,17 +77,29 @@ class Catalog:
         base = self.entries.get(entry_id)
         if not base:
             return {}
+        self._reload_teaching()
         lesson = dict(base, asset={}, instructions=[], reference="")
         review = self.reviewed.get(entry_id, {})
         if not isinstance(review, dict):
             return lesson
         technical = review.get("reviewStatus") == "technical-non-asl"
+        prototype_mode = ("isolated-dynamic-hand" if entry_id in ("letter-j", "letter-z")
+                          else "isolated-static-hand") if base["kind"] == "Letter" else "upper-body-word"
         if review.get("reviewed") is True and not technical and review.get("reviewStatus") != "pending-human-review":
             instructions = review.get("instructions", [])
             if isinstance(instructions, list):
                 lesson["instructions"] = [line for line in instructions if isinstance(line, str)]
             lesson["reference"] = str(review.get("practiceReference") or "")
             lesson["asset"] = self.asset(review)
+        elif (review.get("id") == entry_id and review.get("mode") == prototype_mode
+              and review.get("reviewed") is False and review.get("reviewStatus") == "pending-human-review"
+              and review.get("prototype") is True):
+            asset = self.asset(review)
+            if asset.get("kind") == "frames":
+                lesson["asset"] = dict(asset, unreviewedPrototype=True,
+                                       qcHold=review.get("qcDisposition") == "hold")
+                if isinstance(review.get("qcWarning"), str):
+                    lesson["asset"]["qcWarning"] = review["qcWarning"]
         elif self.development_previews:
             asset = self.asset(review)
             if asset:

@@ -8,12 +8,15 @@ ColumnLayout {
     property var clips: []
     property string subject: "Demonstration"
     property int stageHeight: 315
+    property bool flexibleStage: false
+    property bool inspection: false
+    property string inspectionView: "full"
     property int clipIndex: 0
     readonly property var clip: clips[clipIndex] || ({})
     readonly property bool isFrames: clip.kind === "frames"
     readonly property bool isVideo: clip.kind === "video"
     readonly property int currentFrame: isFrames
-        ? Math.min(clip.frames.length - 1, Math.floor(framePosition * clip.fps / 1000)) : 0
+        ? Math.min(clip.frames.length - 1, Math.floor(framePosition * clip.fps / 1000 + 1e-7)) : 0
     readonly property bool trackingGap: !!clip.gapFrames && clip.gapFrames.includes(currentFrame + 1)
     readonly property bool failed: (isVideo && media.error !== MediaPlayer.NoError) ||
                                    (isFrames && frame.status === Image.Error)
@@ -24,6 +27,7 @@ ColumnLayout {
     readonly property real duration: isFrames ? clip.frames.length * 1000 / clip.fps : media.duration
     readonly property real position: isFrames ? framePosition : media.position
     readonly property bool seekable: ready && duration > 0 && (isFrames || media.seekable)
+    readonly property bool multiFrame: isFrames && clip.frames.length > 1
     property real framePosition: 0
     property real lastTick: 0
     property bool runningFrames: false
@@ -40,6 +44,8 @@ ColumnLayout {
     }
 
     function time(ms) {
+        if (isFrames && clip.fps > 1 && duration < 2000)
+            return (Math.max(0, ms) / 1000).toFixed(2) + " s"
         let seconds = Math.floor(Math.max(0, ms) / 1000)
         return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0")
     }
@@ -60,7 +66,7 @@ ColumnLayout {
     }
     onReadyChanged: continueWhenReady()
     function play() {
-        if (!ready) return
+        if (!ready || (isFrames && !multiFrame)) return
         if (isFrames) {
             if (framePosition >= duration) framePosition = 0
             lastTick = Date.now()
@@ -69,6 +75,12 @@ ColumnLayout {
             if (media.mediaStatus === MediaPlayer.EndOfMedia) media.position = 0
             media.play()
         }
+    }
+    function step(delta) {
+        if (!isFrames || !ready) return
+        pause()
+        const n = Math.max(0, Math.min(clip.frames.length - 1, currentFrame + delta))
+        framePosition = n * 1000 / clip.fps
     }
     function pause() {
         resumeNext = false
@@ -108,15 +120,27 @@ ColumnLayout {
 
     Status {
         Layout.fillWidth: true
-        visible: !!player.clip.developmentPreview
+        visible: !player.inspection && !!player.clip.developmentPreview
         title: player.clip.technical ? "Technical articulation preview · Non-ASL" : "Unreviewed motion preview"
         message: player.clip.technical ? "For inspecting the avatar rig." : "Check tracking, handshape, and timing against the authorized reference."
     }
 
-    Rectangle {
+    Status {
+        objectName: "prototypeReviewStatus"
         Layout.fillWidth: true
+        visible: !!player.clip.unreviewedPrototype
+        warning: !!player.clip.qcHold
+        title: warning ? "QC hold · Unreviewed prototype" : "Unreviewed prototype"
+        message: warning ? (player.clip.qcWarning || "This handshape needs further correction.") : ""
+    }
+
+    Rectangle {
+        objectName: "playerStage"
+        Layout.fillWidth: true
+        Layout.fillHeight: player.flexibleStage
+        Layout.minimumHeight: player.flexibleStage ? 135 : player.stageHeight
         Layout.preferredHeight: player.stageHeight
-        color: Theme.stage
+        color: player.inspection ? "#EAE7EF" : Theme.stage
         radius: Theme.radius
         clip: true
 
@@ -137,11 +161,16 @@ ColumnLayout {
             anchors.fill: parent
             anchors.margins: 8
             visible: player.isFrames && !player.failed
-            asynchronous: true
+            asynchronous: source.toString().startsWith("file:")
             retainWhileLoading: true
             cache: false
             fillMode: Image.PreserveAspectFit
-            source: player.isFrames ? player.clip.frames[player.currentFrame] : ""
+            source: {
+                if (!player.isFrames) return ""
+                if (player.inspection && player.inspectionView !== "full" && player.clip.hasHandViews)
+                    return "image://inspection/" + player.clip.key + "/" + player.inspectionView + "/" + player.currentFrame
+                return player.clip.frames[player.currentFrame]
+            }
             onStatusChanged: { if (status === Image.Error) player.pause() }
         }
         ColumnLayout {
@@ -166,14 +195,14 @@ ColumnLayout {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
                 role: "section"
-                color: "#F7F1FF"
+                color: player.inspection ? Theme.ink : "#F7F1FF"
                 text: player.trackingGap ? "Tracking gap" : player.failed ? "Clip could not play" : player.loading ? "Loading demonstration…"
                       : "Demonstration unavailable"
             }
             Copy {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
-                color: Theme.stageText
+                color: player.inspection ? Theme.muted : Theme.stageText
                 text: player.trackingGap ? "The source pose could not be reconstructed for this frame."
                       : player.failed ? "Check that the local asset is readable and uses a compatible format."
                       : player.loading ? "" : "A reviewed teaching clip is needed for " + player.subject + "."
@@ -189,15 +218,17 @@ ColumnLayout {
             id: timeline
             objectName: "playerTimeline"
             Layout.fillWidth: true
-            enabled: player.seekable
+            enabled: player.seekable && (!player.isFrames || player.multiFrame)
             from: 0
             to: Math.max(1, player.duration)
             value: player.position
             Accessible.name: "Demonstration timeline"
             onMoved: {
-                if (player.isFrames)
+                if (player.isFrames) {
+                    if (player.inspection)
+                        player.pause()
                     player.framePosition = value
-                else
+                } else
                     media.position = value
             }
             background: Rectangle {
@@ -218,7 +249,15 @@ ColumnLayout {
                 border.color: Theme.ink
             }
         }
-        Copy { role: "muted"; text: player.time(player.position) + " / " + player.time(player.duration); font.pixelSize: 13 }
+        Copy {
+            objectName: "playerTime"
+            role: "muted"
+            font.pixelSize: 13
+            text: player.inspection && player.isFrames
+                ? qsTr("Frame %1 / %2 · %3 s").arg(player.currentFrame + 1).arg(player.clip.frames.length)
+                    .arg((player.currentFrame / player.clip.fps).toFixed(3))
+                : player.time(player.position) + " / " + player.time(player.duration)
+        }
     }
 
     Flow {
@@ -229,25 +268,37 @@ ColumnLayout {
             objectName: "playerPlay"
             text: player.playing ? "Pause" : "Play"
             primary: true
-            enabled: player.ready || player.playing
+            enabled: (player.ready || player.playing) && (!player.isFrames || player.multiFrame)
             onClicked: player.playing ? player.pause() : player.play()
         }
         StudioButton {
             objectName: "playerReplay"
             text: "Replay"
-            enabled: player.ready
+            enabled: player.ready && (!player.isFrames || player.multiFrame)
             onClicked: player.replay()
         }
-        ComboBox {
+        StudioCombo {
             objectName: "playerSpeed"
             width: 111
-            height: Theme.target
-            font.family: Theme.family
-            font.pixelSize: 14
             model: ["0.5× speed", "0.75× speed", "1× speed", "1.25× speed"]
             currentIndex: 2
             Accessible.name: "Playback speed"
+            enabled: !player.isFrames || player.multiFrame
             onActivated: function(index) { player.rate = [0.5, 0.75, 1, 1.25][index] }
+        }
+        StudioButton {
+            objectName: "playerPreviousFrame"
+            visible: player.inspection
+            enabled: player.ready && player.isFrames && player.currentFrame > 0
+            text: "Previous frame"
+            onClicked: player.step(-1)
+        }
+        StudioButton {
+            objectName: "playerNextFrame"
+            visible: player.inspection
+            enabled: player.ready && player.multiFrame && player.currentFrame < player.clip.frames.length - 1
+            text: "Next frame"
+            onClicked: player.step(1)
         }
         Copy {
             visible: player.clips.length > 1

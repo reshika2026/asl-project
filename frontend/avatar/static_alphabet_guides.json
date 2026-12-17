@@ -1,0 +1,748 @@
+{
+  "version": 1,
+  "references": [
+    "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "https://www.handspeak.com/topic/408/"
+  ],
+  "letters": {
+    "D": {
+      "source": {
+        "member": "ASL_dynamic/D/D_clip5.avi",
+        "frame": 17,
+        "side": "right",
+        "baselineFrameSha256": "21037c0a3fc6397c0c1e35756ef7da2c73f0a63ea2fb81ec1dce042479e14f86"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/D/D_clip10.avi",
+          "frame": 28
+        },
+        {
+          "member": "ASL_dynamic/D/D_clip8.avi",
+          "frame": 23
+        }
+      ],
+      "cause": "The unconstrained fit left the folded middle fingertip short of the thumb pad.",
+      "finding": "Brought the middle fingertip into the thumb closure while keeping the raised index upright.",
+      "disposition": "candidate",
+      "guide": {
+        "digits": {
+          "thumb": {
+            "joints": [
+              [-32, 37, 21],
+              [-19, 55, 24],
+              [-7, 65, 31]
+            ],
+            "imageWeight": 0.45
+          },
+          "middle": {
+            "angles": [13, 43, 111, 47],
+            "imageWeight": 0.45
+          }
+        },
+        "contacts": [
+          [
+            "thumb",
+            2.94,
+            "middle",
+            2.94,
+            9.5
+          ]
+        ]
+      }
+    },
+    "F": {
+      "source": {
+        "member": "ASL_dynamic/F/F_clip5.avi",
+        "frame": 19,
+        "side": "right",
+        "baselineFrameSha256": "2fcbb64581dd5c6950030326a57686f60094857c23f7179486e5be296aeeb5f5"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/F/F_clip10.avi",
+          "frame": 62
+        },
+        {
+          "member": "ASL_dynamic/F/F_clip8.avi",
+          "frame": 63
+        }
+      ],
+      "cause": "The source has an index-thumb closure. The independent fit left the two tips separated.",
+      "finding": "Reconstructed the index-thumb closure and retained all three raised fingers.",
+      "disposition": "candidate",
+      "guide": {
+        "palmRotationDegrees": [-5, 8, 0],
+        "digits": {
+          "thumb": {
+            "joints": [
+              [-44, 35, 9],
+              [-45, 56, 18],
+              [-32, 67, 27]
+            ],
+            "imageWeight": 0.4
+          },
+          "index": {
+            "angles": [-12, 39, 97, 43],
+            "imageWeight": 0.45
+          }
+        },
+        "contacts": [
+          [
+            "thumb",
+            2.94,
+            "index",
+            2.94,
+            9.5
+          ]
+        ]
+      }
+    },
+    "G": {
+      "source": {
+        "member": "ASL_dynamic/G/G_clip8.avi",
+        "frame": 58,
+        "side": "right",
+        "baselineFrameSha256": "6099067bee53ca44c932a1eb9154426aff2d98fb75fc167f1639aacfcf6a4030"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/G/G_clip10.avi",
+          "frame": 51
+        },
+        {
+          "member": "ASL_dynamic/G/G_clip5.avi",
+          "frame": 20
+        }
+      ],
+      "cause": "The fixed-proportion thumb fit shortened the visible thumb relative to the horizontal index.",
+      "finding": "Calibrated thumb reach and preserved the source's oblique, horizontal index and thumb alignment.",
+      "disposition": "candidate",
+      "guide": {
+        "thumbScale": 1.13,
+        "digits": {
+          "thumb": {
+            "joints": [
+              [-31, 39, 26],
+              [-30, 58, 41],
+              [-29, 73, 51]
+            ],
+            "imageWeight": 1.15
+          }
+        }
+      }
+    },
+    "H": {
+      "source": {
+        "member": "ASL_dynamic/H/H_clip10.avi",
+        "frame": 62,
+        "side": "right",
+        "baselineFrameSha256": "6dbf27752929307d55337004d67e19cf6fd755b53f04d1b4854229337eaa9dd4"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/H/H_clip5.avi",
+          "frame": 19
+        },
+        {
+          "member": "ASL_dynamic/H/H_clip8.avi",
+          "frame": 59
+        }
+      ],
+      "cause": "The raised fingers align horizontally. The small differences lie in the folded pair's spacing.",
+      "finding": "Kept the source-aligned baseline. The folded-pair trial produced little visual improvement.",
+      "disposition": "preserved"
+    },
+    "K": {
+      "source": {
+        "member": "ASL_dynamic/K/K_clip2.avi",
+        "frame": 11,
+        "side": "right",
+        "baselineFrameSha256": "ca7828372242a3124ccbf663da53ae44621e1bf9200f8049bcc5507e1ec7c30f"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/K/K_clip5.avi",
+          "frame": 16
+        },
+        {
+          "member": "ASL_dynamic/K/K_clip7.avi",
+          "frame": 63
+        },
+        {
+          "member": "ASL_dynamic/K/K_clip8.avi",
+          "frame": 60
+        }
+      ],
+      "cause": "The fitted thumb appeared upright beside the index and missed the base of the raised middle finger.",
+      "finding": "Brought the thumb toward the middle finger base and preserved the two longer raised fingers.",
+      "disposition": "candidate",
+      "guide": {
+        "digits": {
+          "thumb": {
+            "joints": [
+              [-27, 40, 17],
+              [-18, 57, 27],
+              [-9, 72, 31]
+            ],
+            "imageWeight": 0.52
+          },
+          "middle": {
+            "angles": [1, 61, 3, -3],
+            "imageWeight": 0.55
+          }
+        },
+        "contacts": [
+          [
+            "thumb",
+            2.94,
+            "middle",
+            0.35,
+            14.0
+          ]
+        ]
+      }
+    },
+    "M": {
+      "source": {
+        "member": "ASL_dynamic/M/M_clip6.avi",
+        "frame": 57,
+        "side": "right",
+        "baselineFrameSha256": "86d99b395f790fbf92751f96277d1df1d1cc36ceea300c29fd47c896d290ad8c"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/M/M_clip10.avi",
+          "frame": 64
+        },
+        {
+          "member": "ASL_dynamic/M/M_clip8.avi",
+          "frame": 62
+        }
+      ],
+      "cause": "The frontal source occludes the thumb under the three radial fingers. The automatic thumb ends too centrally.",
+      "finding": "Reconstructed the thumb toward the ring/little gap beneath three fingers. The thumb tip is still obscured in the presentation view.",
+      "disposition": "hold",
+      "guide": {
+        "thumbScale": 1.1,
+        "palmRotationDegrees": [-10, 5, 0],
+        "digits": {
+          "thumb": {
+            "joints": [
+              [-24, 45, 9],
+              [-2, 60, 15],
+              [21, 69, 18]
+            ],
+            "imageWeight": 0.15,
+            "targetWeight": 1.6
+          },
+          "index": {
+            "angles": [5, 37, 108, 41],
+            "imageWeight": 0.35
+          },
+          "middle": {
+            "angles": [4, 40, 109, 50],
+            "imageWeight": 0.35
+          },
+          "ring": {
+            "angles": [3, 44, 109, 46],
+            "imageWeight": 0.35
+          },
+          "little": {
+            "angles": [4, 66, 99, 25],
+            "imageWeight": 0.35
+          }
+        }
+      }
+    },
+    "N": {
+      "source": {
+        "member": "ASL_dynamic/N/N_clip5.avi",
+        "frame": 51,
+        "side": "right",
+        "baselineFrameSha256": "810aff1ad51324b852dacf37b9f279c3bd1026104734c09c60b7166a15d3ddad"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/N/N_clip10.avi",
+          "frame": 63
+        },
+        {
+          "member": "ASL_dynamic/N/N_clip2.avi",
+          "frame": 16
+        },
+        {
+          "member": "ASL_dynamic/N/N_clip4.avi",
+          "frame": 51
+        },
+        {
+          "member": "ASL_dynamic/N/N_clip8.avi",
+          "frame": 58
+        }
+      ],
+      "cause": "The tracked tip is visible but weak fitted depth and thumb reach hide it under the curled middle finger.",
+      "finding": "Reconstructed a thumb tip between middle and ring. The small visible tip remains difficult to recognize beside M or T at lesson size.",
+      "disposition": "hold",
+      "guide": {
+        "thumbScale": 1.15,
+        "palmRotationDegrees": [-19, 8, 0],
+        "digits": {
+          "thumb": {
+            "joints": [
+              [-18, 46, 13],
+              [-7, 68, 25],
+              [8, 86, 32]
+            ],
+            "imageWeight": 0.24,
+            "targetWeight": 2.6
+          },
+          "index": {
+            "angles": [-10, 56, 112, 12],
+            "imageWeight": 0.55
+          },
+          "middle": {
+            "angles": [-9, 63, 110, 10],
+            "imageWeight": 0.55
+          },
+          "ring": {
+            "angles": [10, 94, 87, 5],
+            "imageWeight": 0.65
+          }
+        }
+      }
+    },
+    "O": {
+      "source": {
+        "member": "ASL_dynamic/O/O_clip3.avi",
+        "frame": 32,
+        "side": "left",
+        "baselineFrameSha256": "93996f7d0a4c1fd825bff57308d69c782fe37c154542b868e3120788881bdba9"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/O/O_clip10.avi",
+          "frame": 63
+        },
+        {
+          "member": "ASL_dynamic/O/O_clip5.avi",
+          "frame": 57
+        },
+        {
+          "member": "ASL_dynamic/O/O_clip6.avi",
+          "frame": 77
+        },
+        {
+          "member": "ASL_dynamic/O/O_clip8.avi",
+          "frame": 63
+        }
+      ],
+      "cause": "The independent digit fits followed the outline but left the index and middle pads short of the thumb.",
+      "finding": "Rounded the digits into a continuous projected loop and constrained thumb contact with index and middle. Ring and little follow the visible curve behind them.",
+      "disposition": "candidate",
+      "guide": {
+        "digits": {
+          "thumb": {
+            "joints": [
+              [-29, 41, 17],
+              [-25, 61, 27],
+              [-15, 75, 37]
+            ],
+            "imageWeight": 0.35
+          },
+          "index": {
+            "angles": [14, 26, 85, 41],
+            "imageWeight": 0.5
+          },
+          "middle": {
+            "angles": [17, 26, 91, 40],
+            "imageWeight": 0.45
+          },
+          "ring": {
+            "angles": [11, 30, 90, 37],
+            "imageWeight": 0.45
+          },
+          "little": {
+            "angles": [1, 37, 71, 31],
+            "imageWeight": 0.45
+          }
+        },
+        "contacts": [
+          [
+            "thumb",
+            2.82,
+            "index",
+            2.94,
+            9.5
+          ],
+          [
+            "thumb",
+            2.99,
+            "middle",
+            2.98,
+            10.4
+          ]
+        ]
+      }
+    },
+    "P": {
+      "source": {
+        "member": "ASL_dynamic/P/P_clip8.avi",
+        "frame": 63,
+        "side": "right",
+        "baselineFrameSha256": "8a851105e2de315c07d7e0f625b0f3b242b6eee3dbea7b0cc33546b54029fcec"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/P/P_clip10.avi",
+          "frame": 63
+        },
+        {
+          "member": "ASL_dynamic/P/P_clip5.avi",
+          "frame": 42
+        }
+      ],
+      "cause": "The current oblique source and render hide part of the thumb. Clip 5 shows more thumb from a different side.",
+      "finding": "Kept the downward K-like orientation from the selected take. The trial did not improve thumb readability enough to replace it.",
+      "disposition": "preserved"
+    },
+    "Q": {
+      "source": {
+        "member": "ASL_dynamic/Q/Q_clip5.avi",
+        "frame": 52,
+        "side": "left",
+        "baselineFrameSha256": "7e7d99714a84a8efdaa65ac8736c5ec4aa6684ee9d7ec22b86151c46657e7d00"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/Q/Q_clip10.avi",
+          "frame": 62
+        },
+        {
+          "member": "ASL_dynamic/Q/Q_clip8.avi",
+          "frame": 63
+        }
+      ],
+      "cause": "The close-to-edge-on view and fixed thumb proportions shortened the downward thumb.",
+      "finding": "Extended the thumb toward the source tip while retaining the downward index and wrist orientation.",
+      "disposition": "candidate",
+      "guide": {
+        "thumbScale": 1.13,
+        "digits": {
+          "thumb": {
+            "joints": [
+              [-26, 32, 28],
+              [-25, 45, 50],
+              [-21, 55, 65]
+            ],
+            "imageWeight": 1.15
+          }
+        }
+      }
+    },
+    "R": {
+      "source": {
+        "member": "ASL_dynamic/R/R_clip5.avi",
+        "frame": 55,
+        "side": "left",
+        "baselineFrameSha256": "2a3affa2a7a314de232604126ca3379b2384b8db74065b003e2af4fa8b4d3bc0"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/R/R_clip10.avi",
+          "frame": 64
+        },
+        {
+          "member": "ASL_dynamic/R/R_clip2.avi",
+          "frame": 58
+        },
+        {
+          "member": "ASL_dynamic/R/R_clip7.avi",
+          "frame": 68
+        },
+        {
+          "member": "ASL_dynamic/R/R_clip8.avi",
+          "frame": 65
+        }
+      ],
+      "cause": "Independent index and middle fits aligned in projection without a readable crossing and obscured the thumb on the folded digits.",
+      "finding": "Crossed the projected digit paths with the index nearer the camera in the selected palm view and opposed the thumb toward the folded ring finger.",
+      "disposition": "candidate",
+      "guide": {
+        "digits": {
+          "thumb": {
+            "joints": [
+              [-29, 38, 18],
+              [-17, 57, 29],
+              [0, 62, 39]
+            ],
+            "imageWeight": 0.27
+          },
+          "index": {
+            "angles": [16, 16, 9, -5],
+            "imageWeight": 0.3
+          },
+          "middle": {
+            "angles": [-15, -1, 6, 7],
+            "imageWeight": 0.3
+          },
+          "ring": {
+            "angles": [6, 56, 109, 17],
+            "imageWeight": 0.7
+          },
+          "little": {
+            "angles": [13, 66, 93, 18],
+            "imageWeight": 0.7
+          }
+        },
+        "crossing": {
+          "indexStation": 1.02,
+          "middleStation": 0.83,
+          "depth": 14.0,
+          "tipSeparation": 11.0
+        },
+        "contacts": [
+          [
+            "thumb",
+            2.8,
+            "ring",
+            2.55,
+            13.5
+          ],
+          [
+            "index",
+            1.02,
+            "middle",
+            0.83,
+            17.6
+          ]
+        ]
+      }
+    },
+    "S": {
+      "source": {
+        "member": "ASL_dynamic/S/S_clip5.avi",
+        "frame": 48,
+        "side": "left",
+        "baselineFrameSha256": "10ec4dbfdca494b095b81ca592a4390e9449f6e026f90ec35e8ab4947e50e218"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/S/S_clip10.avi",
+          "frame": 63
+        },
+        {
+          "member": "ASL_dynamic/S/S_clip3.avi",
+          "frame": 56
+        },
+        {
+          "member": "ASL_dynamic/S/S_clip8.avi",
+          "frame": 64
+        },
+        {
+          "member": "ASL_dynamic/S/S_clip9.avi",
+          "frame": 66
+        }
+      ],
+      "cause": "The image-plane fit put the thumb behind the curled fingers in a camera-facing fist.",
+      "finding": "Placed the thumb on the palmar side across the closed fingers and adjusted the palm view to expose the thumb. This distinguishes it from the side thumb of A.",
+      "disposition": "candidate",
+      "guide": {
+        "thumbScale": 1.16,
+        "palmRotationDegrees": [21, -11, 0],
+        "digits": {
+          "thumb": {
+            "joints": [
+              [-35, 38, 22],
+              [-24, 58, 39],
+              [0, 63, 45]
+            ],
+            "imageWeight": 0.7
+          },
+          "index": {
+            "angles": [6, 47, 107, 59],
+            "imageWeight": 0.5
+          },
+          "middle": {
+            "angles": [11, 48, 113, 59],
+            "imageWeight": 0.5
+          },
+          "ring": {
+            "angles": [12, 49, 109, 58],
+            "imageWeight": 0.5
+          },
+          "little": {
+            "angles": [10, 51, 103, 50],
+            "imageWeight": 0.5
+          }
+        },
+        "contacts": [
+          [
+            "thumb",
+            2.93,
+            "middle",
+            2.97,
+            12.1
+          ]
+        ]
+      }
+    },
+    "T": {
+      "source": {
+        "member": "ASL_dynamic/T/T_clip10.avi",
+        "frame": 63,
+        "side": "right",
+        "baselineFrameSha256": "a4ac4c337c877fd84c3a777fa4215aeacd8e1adfff01251fc6990b0125b61d7e"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/T/T_clip3.avi",
+          "frame": 57
+        },
+        {
+          "member": "ASL_dynamic/T/T_clip5.avi",
+          "frame": 48
+        },
+        {
+          "member": "ASL_dynamic/T/T_clip6.avi",
+          "frame": 62
+        },
+        {
+          "member": "ASL_dynamic/T/T_clip8.avi",
+          "frame": 64
+        }
+      ],
+      "cause": "Thumb reach and inferred depth hid the distal thumb below the crossed silhouettes of the folded index and middle.",
+      "finding": "Reconstructed the thumb between index and middle and exposed its tip above the fold from the camera view.",
+      "disposition": "candidate",
+      "guide": {
+        "thumbScale": 1.17,
+        "palmRotationDegrees": [-22, 6, 0],
+        "digits": {
+          "thumb": {
+            "joints": [
+              [-25, 48, 11],
+              [-22, 71, 19],
+              [-13, 88, 25]
+            ],
+            "imageWeight": 0.33,
+            "targetWeight": 2.2
+          },
+          "index": {
+            "angles": [-14, 60, 94, 29],
+            "imageWeight": 0.34
+          },
+          "middle": {
+            "angles": [6, 73, 97, 20],
+            "imageWeight": 0.52
+          }
+        }
+      }
+    },
+    "V": {
+      "source": {
+        "member": "ASL_dynamic/V/V_clip5.avi",
+        "frame": 56,
+        "side": "left",
+        "baselineFrameSha256": "302e02d8f773a44d74731144619701334671c39e8f8b89184b6b72ed9a9f1bcb"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/V/V_clip10.avi",
+          "frame": 62
+        },
+        {
+          "member": "ASL_dynamic/V/V_clip8.avi",
+          "frame": 62
+        }
+      ],
+      "cause": "The raised digits had the correct separation. The fitted thumb went into their base instead of folding across the curled fingers.",
+      "finding": "Opposed the thumb to the folded ring finger and preserved the index-middle V and the distinction from U.",
+      "disposition": "candidate",
+      "guide": {
+        "thumbScale": 1.16,
+        "palmRotationDegrees": [14, -9, 0],
+        "digits": {
+          "thumb": {
+            "joints": [
+              [-31, 39, 20],
+              [-17, 61, 31],
+              [0, 70, 37]
+            ],
+            "imageWeight": 0.68
+          },
+          "index": {
+            "angles": [-14, -7, -2, 12],
+            "imageWeight": 0.82
+          },
+          "middle": {
+            "angles": [9, -18, 21, -8],
+            "imageWeight": 0.82
+          },
+          "ring": {
+            "angles": [17, 44, 108, 28],
+            "imageWeight": 0.6
+          },
+          "little": {
+            "angles": [19, 49, 115, 19],
+            "imageWeight": 0.72
+          }
+        },
+        "contacts": [
+          [
+            "thumb",
+            2.94,
+            "ring",
+            2.9,
+            12.3
+          ]
+        ]
+      }
+    },
+    "X": {
+      "source": {
+        "member": "ASL_dynamic/X/X_clip10.avi",
+        "frame": 47,
+        "side": "right",
+        "baselineFrameSha256": "6bbcb87a175d93df6ea239b4b971feb463cca04e5d9858dc34705868f3f37b1b"
+      },
+      "alternates": [
+        {
+          "member": "ASL_dynamic/X/X_clip5.avi",
+          "frame": 59
+        },
+        {
+          "member": "ASL_dynamic/X/X_clip8.avi",
+          "frame": 63
+        }
+      ],
+      "cause": "The index hook was recognizable, but the folded digits splayed and the oblique view concealed thumb opposition.",
+      "finding": "Made a compact folded cluster while preserving the index hook. The pinky-side distal landmark remains uncertain.",
+      "disposition": "candidate",
+      "guide": {
+        "palmRotationDegrees": [0, -9, 0],
+        "digits": {
+          "thumb": {
+            "joints": [
+              [-27, 32, 25],
+              [-24, 51, 38],
+              [-11, 65, 43]
+            ],
+            "imageWeight": 0.46
+          },
+          "middle": {
+            "angles": [1, 68, 112, 34],
+            "imageWeight": 0.32
+          },
+          "ring": {
+            "angles": [1, 70, 108, 35],
+            "imageWeight": 0.32
+          },
+          "little": {
+            "angles": [3, 72, 104, 43],
+            "imageWeight": 0.32
+          }
+        }
+      }
+    }
+  }
+}

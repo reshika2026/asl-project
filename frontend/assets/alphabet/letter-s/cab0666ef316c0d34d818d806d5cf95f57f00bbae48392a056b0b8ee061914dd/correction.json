@@ -1,0 +1,222 @@
+{
+  "source": {
+    "member": "ASL_dynamic/S/S_clip5.avi",
+    "frame": 48,
+    "side": "left",
+    "baselineFrameSha256": "10ec4dbfdca494b095b81ca592a4390e9449f6e026f90ec35e8ab4947e50e218"
+  },
+  "alternates": [
+    {
+      "member": "ASL_dynamic/S/S_clip10.avi",
+      "frame": 63
+    },
+    {
+      "member": "ASL_dynamic/S/S_clip3.avi",
+      "frame": 56
+    },
+    {
+      "member": "ASL_dynamic/S/S_clip8.avi",
+      "frame": 64
+    },
+    {
+      "member": "ASL_dynamic/S/S_clip9.avi",
+      "frame": 66
+    }
+  ],
+  "cause": "The image-plane fit put the thumb behind the curled fingers in a camera-facing fist.",
+  "finding": "Placed the thumb on the palmar side across the closed fingers and adjusted the palm view to expose the thumb. This distinguishes it from the side thumb of A.",
+  "disposition": "candidate",
+  "guide": {
+    "thumbScale": 1.16,
+    "palmRotationDegrees": [
+      21,
+      -11,
+      0
+    ],
+    "digits": {
+      "thumb": {
+        "joints": [
+          [
+            -35,
+            38,
+            22
+          ],
+          [
+            -24,
+            58,
+            39
+          ],
+          [
+            0,
+            63,
+            45
+          ]
+        ],
+        "imageWeight": 0.7
+      },
+      "index": {
+        "angles": [
+          6,
+          47,
+          107,
+          59
+        ],
+        "imageWeight": 0.5
+      },
+      "middle": {
+        "angles": [
+          11,
+          48,
+          113,
+          59
+        ],
+        "imageWeight": 0.5
+      },
+      "ring": {
+        "angles": [
+          12,
+          49,
+          109,
+          58
+        ],
+        "imageWeight": 0.5
+      },
+      "little": {
+        "angles": [
+          10,
+          51,
+          103,
+          50
+        ],
+        "imageWeight": 0.5
+      }
+    },
+    "contacts": [
+      [
+        "thumb",
+        2.93,
+        "middle",
+        2.97,
+        12.1
+      ]
+    ]
+  },
+  "educationReferences": [
+    "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "https://www.handspeak.com/topic/408/"
+  ],
+  "reviewStatus": "pending-human-review",
+  "interpretation": "Palm-local targets, thumb proportions and hidden depths are reference-guided estimates. Contacts and penetration checks use sampled elliptical pad proxies.",
+  "originalFolder": "../qc-hold/letter-s",
+  "before": {
+    "possiblePenetrationRigUnits": {
+      "thumb/index": 8.96,
+      "thumb/middle": 4.46
+    },
+    "jointBendDegrees": {
+      "thumb": [
+        16.3,
+        48.6,
+        47.8
+      ],
+      "index": [
+        37.2,
+        115.0,
+        73.2
+      ],
+      "middle": [
+        51.2,
+        115.0,
+        76.9
+      ],
+      "ring": [
+        55.0,
+        115.0,
+        64.1
+      ],
+      "little": [
+        48.7,
+        115.0,
+        59.4
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.1062,
+      0.4005,
+      0.9101
+    ],
+    "contacts": [
+      {
+        "digits": [
+          "thumb",
+          "middle"
+        ],
+        "stations": [
+          2.93,
+          2.97
+        ],
+        "measuredCenterDistance": 22.81,
+        "targetCenterDistance": 12.1
+      }
+    ],
+    "projection": {
+      "visibleThumbTipArea": 0.0,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  },
+  "after": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        43.2,
+        41.9,
+        48.3
+      ],
+      "index": [
+        57.6,
+        115.0,
+        54.2
+      ],
+      "middle": [
+        59.3,
+        115.0,
+        19.1
+      ],
+      "ring": [
+        82.5,
+        103.0,
+        57.6
+      ],
+      "little": [
+        78.4,
+        102.0,
+        49.4
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.0135,
+      0.0105,
+      0.9999
+    ],
+    "contacts": [
+      {
+        "digits": [
+          "thumb",
+          "middle"
+        ],
+        "stations": [
+          2.93,
+          2.97
+        ],
+        "measuredCenterDistance": 13.03,
+        "targetCenterDistance": 12.1
+      }
+    ],
+    "projection": {
+      "visibleThumbTipArea": 90.54,
+      "largestEnclosedSilhouetteHoleArea": 0.05,
+      "areaUnits": "square rig units"
+    }
+  }
+}

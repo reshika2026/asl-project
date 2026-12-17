@@ -1,0 +1,137 @@
+{
+  "source": {
+    "member": "ASL_dynamic/Q/Q_clip5.avi",
+    "frame": 52,
+    "side": "left",
+    "baselineFrameSha256": "7e7d99714a84a8efdaa65ac8736c5ec4aa6684ee9d7ec22b86151c46657e7d00"
+  },
+  "alternates": [
+    {
+      "member": "ASL_dynamic/Q/Q_clip10.avi",
+      "frame": 62
+    },
+    {
+      "member": "ASL_dynamic/Q/Q_clip8.avi",
+      "frame": 63
+    }
+  ],
+  "cause": "The close-to-edge-on view and fixed thumb proportions shortened the downward thumb.",
+  "finding": "Extended the thumb toward the source tip while retaining the downward index and wrist orientation.",
+  "disposition": "candidate",
+  "guide": {
+    "thumbScale": 1.13,
+    "digits": {
+      "thumb": {
+        "joints": [
+          [
+            -26,
+            32,
+            28
+          ],
+          [
+            -25,
+            45,
+            50
+          ],
+          [
+            -21,
+            55,
+            65
+          ]
+        ],
+        "imageWeight": 1.15
+      }
+    }
+  },
+  "educationReferences": [
+    "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "https://www.handspeak.com/topic/408/"
+  ],
+  "reviewStatus": "pending-human-review",
+  "interpretation": "Palm-local targets, thumb proportions and hidden depths are reference-guided estimates. Contacts and penetration checks use sampled elliptical pad proxies.",
+  "originalFolder": "../review/letter-q",
+  "before": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        61.3,
+        3.5,
+        4.4
+      ],
+      "index": [
+        55.1,
+        22.0,
+        3.1
+      ],
+      "middle": [
+        92.0,
+        87.6,
+        44.3
+      ],
+      "ring": [
+        93.9,
+        86.1,
+        39.6
+      ],
+      "little": [
+        91.0,
+        73.0,
+        51.5
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.5067,
+      0.8621,
+      0.0054
+    ],
+    "contacts": [],
+    "projection": {
+      "visibleThumbTipArea": 92.44,
+      "largestEnclosedSilhouetteHoleArea": 1.23,
+      "areaUnits": "square rig units"
+    }
+  },
+  "after": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        64.6,
+        10.6,
+        9.5
+      ],
+      "index": [
+        55.1,
+        22.0,
+        3.1
+      ],
+      "middle": [
+        92.0,
+        87.6,
+        44.3
+      ],
+      "ring": [
+        93.9,
+        86.1,
+        39.6
+      ],
+      "little": [
+        91.0,
+        73.0,
+        51.5
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.5067,
+      0.8621,
+      0.0054
+    ],
+    "contacts": [],
+    "projection": {
+      "visibleThumbTipArea": 93.62,
+      "largestEnclosedSilhouetteHoleArea": 1.23,
+      "areaUnits": "square rig units"
+    }
+  },
+  "surfaceStyle": "anatomical-v2",
+  "baselineRevision": "a9105aefc14f93039405563ae567bbd1d0884476ee85107308d6b3ea90f2a904"
+}

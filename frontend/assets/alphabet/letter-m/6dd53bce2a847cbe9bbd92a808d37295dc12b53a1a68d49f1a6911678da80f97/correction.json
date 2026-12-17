@@ -1,0 +1,183 @@
+{
+  "source": {
+    "member": "ASL_dynamic/M/M_clip6.avi",
+    "frame": 57,
+    "side": "right",
+    "baselineFrameSha256": "86d99b395f790fbf92751f96277d1df1d1cc36ceea300c29fd47c896d290ad8c"
+  },
+  "alternates": [
+    {
+      "member": "ASL_dynamic/M/M_clip10.avi",
+      "frame": 64
+    },
+    {
+      "member": "ASL_dynamic/M/M_clip8.avi",
+      "frame": 62
+    }
+  ],
+  "cause": "The frontal source occludes the thumb under the three radial fingers. The automatic thumb ends too centrally.",
+  "finding": "Reconstructed the thumb toward the ring/little gap beneath three fingers. The thumb tip is still obscured in the presentation view.",
+  "disposition": "hold",
+  "guide": {
+    "thumbScale": 1.1,
+    "palmRotationDegrees": [
+      -10,
+      5,
+      0
+    ],
+    "digits": {
+      "thumb": {
+        "joints": [
+          [
+            -24,
+            45,
+            9
+          ],
+          [
+            -2,
+            60,
+            15
+          ],
+          [
+            21,
+            69,
+            18
+          ]
+        ],
+        "imageWeight": 0.15,
+        "targetWeight": 1.6
+      },
+      "index": {
+        "angles": [
+          5,
+          37,
+          108,
+          41
+        ],
+        "imageWeight": 0.35
+      },
+      "middle": {
+        "angles": [
+          4,
+          40,
+          109,
+          50
+        ],
+        "imageWeight": 0.35
+      },
+      "ring": {
+        "angles": [
+          3,
+          44,
+          109,
+          46
+        ],
+        "imageWeight": 0.35
+      },
+      "little": {
+        "angles": [
+          4,
+          66,
+          99,
+          25
+        ],
+        "imageWeight": 0.35
+      }
+    }
+  },
+  "educationReferences": [
+    "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "https://www.handspeak.com/topic/408/"
+  ],
+  "reviewStatus": "pending-human-review",
+  "interpretation": "Palm-local targets, thumb proportions and hidden depths are reference-guided estimates. Contacts and penetration checks use sampled elliptical pad proxies.",
+  "originalFolder": "../qc-hold/letter-m",
+  "before": {
+    "possiblePenetrationRigUnits": {
+      "thumb/index": 3.18,
+      "thumb/middle": 3.46
+    },
+    "jointBendDegrees": {
+      "thumb": [
+        23.4,
+        52.0,
+        29.2
+      ],
+      "index": [
+        28.4,
+        115.0,
+        49.4
+      ],
+      "middle": [
+        31.8,
+        115.0,
+        47.8
+      ],
+      "ring": [
+        34.9,
+        115.0,
+        48.7
+      ],
+      "little": [
+        44.1,
+        115.0,
+        53.9
+      ]
+    },
+    "palmNormalXYZ": [
+      0.1023,
+      0.6056,
+      0.7891
+    ],
+    "contacts": [],
+    "projection": {
+      "visibleThumbTipArea": 0.0,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  },
+  "after": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        43.2,
+        48.9,
+        10.3
+      ],
+      "index": [
+        45.7,
+        112.3,
+        35.5
+      ],
+      "middle": [
+        49.8,
+        104.7,
+        38.8
+      ],
+      "ring": [
+        53.1,
+        101.6,
+        39.3
+      ],
+      "little": [
+        68.0,
+        105.5,
+        32.6
+      ]
+    },
+    "palmNormalXYZ": [
+      0.053,
+      0.448,
+      0.8925
+    ],
+    "contacts": [],
+    "projection": {
+      "visibleThumbTipArea": 17.16,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  },
+  "v2PoseCorrection": "Refined the ring and little finger fold and exposed the thumb tip at the ring/little gap under three fingers, using the cached M_clip6, M_clip10 and M_clip8 reference views. Thumb depth remains uncertain.",
+  "surfaceStyle": "anatomical-v2",
+  "baselineRevision": "36fb4f02e7e1a7f70942dabecdc5c4090b122b2cb4abbbae9866135c14486806"
+}

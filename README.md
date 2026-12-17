@@ -2,7 +2,7 @@
 
 Real-time ASL static letter recognition using MediaPipe hand landmarks and a Random Forest classifier.
 
-The native Signroom desktop interface is available through `python -m frontend`.
+The native SignaLingua desktop interface is available through `python -m frontend`.
 See the [frontend setup and walkthrough](frontend/README.md).
 
 ## Setup (Windows, Python 3.11)

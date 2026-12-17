@@ -1,6 +1,6 @@
-# Signroom
+# SignaLingua
 
-Signroom is the native Windows frontend for the ASL learning and communication project.
+SignaLingua is the native Windows frontend for the ASL learning and communication project.
 
 ## Launch
 
@@ -15,9 +15,9 @@ For live static letters, use an environment that also has this repository's reco
 
 ## Experience
 
-Create a local account or sign in from Welcome. Choose **Remember me on this device** to open Learn automatically on future launches under the same Windows user. Leave it unchecked for a session that ends when Signroom closes. Sign out under Settings to clear the session and return to Welcome.
+Create a local account or sign in from Welcome. Choose **Remember me on this device** to open Learn automatically on future launches under the same Windows user. Leave it unchecked for a session that ends when SignaLingua closes. Sign out under Settings to clear the session and return to Welcome.
 
-Saved lessons, history, preferences, and assessed practice belong to the active Signroom account. On upgrade, existing device-wide records are imported if the database has exactly one registered account. Records with ambiguous ownership are retained in the legacy tables without being displayed in any account. The old automatic session is retired on upgrade. Sign in once to choose whether to remember the account.
+Saved lessons, history, preferences, and assessed practice belong to the active SignaLingua account. On upgrade, existing device-wide records are imported if the database has exactly one registered account. Records with ambiguous ownership are retained in the legacy tables without being displayed in any account. The old automatic session is retired on upgrade. Sign in once to choose whether to remember the account.
 
 | Entry | Main flow | Recovery |
 | --- | --- | --- |

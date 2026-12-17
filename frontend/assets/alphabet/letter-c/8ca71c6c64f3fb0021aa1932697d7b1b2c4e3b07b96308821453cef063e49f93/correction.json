@@ -1,0 +1,7 @@
+{
+  "v2PoseCorrection": "Separated the curved middle and ring pads with a small ring-finger spread and flexion change.",
+  "surfaceStyle": "anatomical-v2",
+  "baselineRevision": "74c5685e70a873b35d5efdaed254bb9fe952ff8a24a5244bd87d19a51b197f9b",
+  "reviewStatus": "pending-human-review",
+  "disposition": "candidate"
+}

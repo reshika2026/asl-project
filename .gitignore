@@ -9,3 +9,11 @@ data/processed/
 data/asl_phrases.db
 models/vosk-model*
 *.pyc
+*.pyo
+
+# Local avatar authoring output and diagnostics
+/avatar-work/
+/logs/
+*.log
+*.dmp
+*.mdmp

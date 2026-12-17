@@ -59,7 +59,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 subject: "“" + (page.lesson.title || "this lesson") + "”"
                 clips: page.lesson.asset && page.lesson.asset.kind ? [page.lesson.asset] : []
-                stageHeight: page.practice ? 275 : 346
+                stageHeight: Math.min(page.practice ? 275 : 346, Math.max(220, page.shell.height - 367))
             }
         }
         ColumnLayout {

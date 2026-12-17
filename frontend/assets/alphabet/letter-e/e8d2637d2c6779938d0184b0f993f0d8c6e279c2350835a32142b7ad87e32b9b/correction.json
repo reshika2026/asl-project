@@ -1,0 +1,7 @@
+{
+  "v2PoseCorrection": "Reduced index-to-middle pad overlap with a small middle-finger spread while retaining the folded E.",
+  "surfaceStyle": "anatomical-v2",
+  "baselineRevision": "b6f3dee2759dac07628e09e8b1d9ab613f00138e4d273ae8336d8309ab2ecab2",
+  "reviewStatus": "pending-human-review",
+  "disposition": "candidate"
+}

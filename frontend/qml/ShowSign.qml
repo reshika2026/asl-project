@@ -161,7 +161,7 @@ ColumnLayout {
                 visible: page.attempted
                 clips: page.clips
                 subject: page.subject
-                stageHeight: 340
+                stageHeight: Math.min(340, Math.max(220, page.shell.height - 330))
             }
             Copy {
                 Layout.fillWidth: true

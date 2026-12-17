@@ -1,0 +1,216 @@
+{
+  "source": {
+    "member": "ASL_dynamic/V/V_clip5.avi",
+    "frame": 56,
+    "side": "left",
+    "baselineFrameSha256": "302e02d8f773a44d74731144619701334671c39e8f8b89184b6b72ed9a9f1bcb"
+  },
+  "alternates": [
+    {
+      "member": "ASL_dynamic/V/V_clip10.avi",
+      "frame": 62
+    },
+    {
+      "member": "ASL_dynamic/V/V_clip8.avi",
+      "frame": 62
+    }
+  ],
+  "cause": "The raised digits had the correct separation. The fitted thumb went into their base instead of folding across the curled fingers.",
+  "finding": "Opposed the thumb to the folded ring finger and preserved the index-middle V and the distinction from U.",
+  "disposition": "candidate",
+  "guide": {
+    "thumbScale": 1.16,
+    "palmRotationDegrees": [
+      14,
+      -9,
+      0
+    ],
+    "digits": {
+      "thumb": {
+        "joints": [
+          [
+            -31,
+            39,
+            20
+          ],
+          [
+            -17,
+            61,
+            31
+          ],
+          [
+            0,
+            70,
+            37
+          ]
+        ],
+        "imageWeight": 0.68
+      },
+      "index": {
+        "angles": [
+          -14,
+          -7,
+          -2,
+          12
+        ],
+        "imageWeight": 0.82
+      },
+      "middle": {
+        "angles": [
+          9,
+          -18,
+          21,
+          -8
+        ],
+        "imageWeight": 0.82
+      },
+      "ring": {
+        "angles": [
+          17,
+          44,
+          108,
+          28
+        ],
+        "imageWeight": 0.6
+      },
+      "little": {
+        "angles": [
+          19,
+          49,
+          115,
+          19
+        ],
+        "imageWeight": 0.72
+      }
+    },
+    "contacts": [
+      [
+        "thumb",
+        2.94,
+        "ring",
+        2.9,
+        12.3
+      ]
+    ]
+  },
+  "educationReferences": [
+    "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "https://www.handspeak.com/topic/408/"
+  ],
+  "reviewStatus": "pending-human-review",
+  "interpretation": "Palm-local targets, thumb proportions and hidden depths are reference-guided estimates. Contacts and penetration checks use sampled elliptical pad proxies.",
+  "originalFolder": "../review/letter-v",
+  "before": {
+    "possiblePenetrationRigUnits": {
+      "thumb/middle": 5.29,
+      "thumb/ring": 3.31
+    },
+    "jointBendDegrees": {
+      "thumb": [
+        40.1,
+        39.9,
+        26.9
+      ],
+      "index": [
+        15.6,
+        2.3,
+        12.0
+      ],
+      "middle": [
+        19.8,
+        21.2,
+        8.0
+      ],
+      "ring": [
+        44.4,
+        115.0,
+        30.8
+      ],
+      "little": [
+        51.7,
+        115.0,
+        19.1
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.2869,
+      0.5169,
+      0.8065
+    ],
+    "contacts": [
+      {
+        "digits": [
+          "thumb",
+          "ring"
+        ],
+        "stations": [
+          2.94,
+          2.9
+        ],
+        "measuredCenterDistance": 33.28,
+        "targetCenterDistance": 12.3
+      }
+    ],
+    "projection": {
+      "visibleThumbTipArea": 0.0,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  },
+  "after": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        46.1,
+        47.8,
+        29.9
+      ],
+      "index": [
+        23.4,
+        8.0,
+        6.4
+      ],
+      "middle": [
+        26.4,
+        8.0,
+        8.0
+      ],
+      "ring": [
+        66.2,
+        85.5,
+        54.4
+      ],
+      "little": [
+        80.7,
+        88.7,
+        7.5
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.1967,
+      0.2768,
+      0.9406
+    ],
+    "contacts": [
+      {
+        "digits": [
+          "thumb",
+          "ring"
+        ],
+        "stations": [
+          2.94,
+          2.9
+        ],
+        "measuredCenterDistance": 12.93,
+        "targetCenterDistance": 12.3
+      }
+    ],
+    "projection": {
+      "visibleThumbTipArea": 60.53,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  },
+  "surfaceStyle": "anatomical-v2",
+  "baselineRevision": "7b4f1b88c082f9ac7cc3c9da67670bb0c668aefcb0ec667243bbbcc39106512d"
+}

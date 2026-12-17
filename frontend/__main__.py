@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 from PySide6.QtCore import QStandardPaths, QUrl
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQuickControls2 import QQuickStyle
 from shiboken6 import delete
@@ -31,7 +31,10 @@ def _backend_ports():
 def main():
     app = QGuiApplication(sys.argv)
     app.setOrganizationName("ASL Project")
+    # Keep the existing profile path for accounts and remembered sessions.
     app.setApplicationName("Signroom")
+    app.setApplicationDisplayName("SignaLingua")
+    app.setWindowIcon(QIcon(str(Path(__file__).parent / "qml" / "art" / "signal.svg")))
     data = Path(QStandardPaths.writableLocation(QStandardPaths.AppLocalDataLocation))
     controller = Controller(data, **_backend_ports())
     engine = make_engine(controller)

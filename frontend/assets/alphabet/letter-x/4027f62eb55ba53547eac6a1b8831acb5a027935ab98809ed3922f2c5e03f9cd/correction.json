@@ -1,0 +1,168 @@
+{
+  "source": {
+    "member": "ASL_dynamic/X/X_clip10.avi",
+    "frame": 47,
+    "side": "right",
+    "baselineFrameSha256": "6bbcb87a175d93df6ea239b4b971feb463cca04e5d9858dc34705868f3f37b1b"
+  },
+  "alternates": [
+    {
+      "member": "ASL_dynamic/X/X_clip5.avi",
+      "frame": 59
+    },
+    {
+      "member": "ASL_dynamic/X/X_clip8.avi",
+      "frame": 63
+    }
+  ],
+  "cause": "The index hook was recognizable, but the folded digits splayed and the oblique view concealed thumb opposition.",
+  "finding": "Made a compact folded cluster while preserving the index hook. The pinky-side distal landmark remains uncertain.",
+  "disposition": "candidate",
+  "guide": {
+    "palmRotationDegrees": [
+      0,
+      -9,
+      0
+    ],
+    "digits": {
+      "thumb": {
+        "joints": [
+          [
+            -27,
+            32,
+            25
+          ],
+          [
+            -24,
+            51,
+            38
+          ],
+          [
+            -11,
+            65,
+            43
+          ]
+        ],
+        "imageWeight": 0.46
+      },
+      "middle": {
+        "angles": [
+          1,
+          68,
+          112,
+          34
+        ],
+        "imageWeight": 0.32
+      },
+      "ring": {
+        "angles": [
+          1,
+          70,
+          108,
+          35
+        ],
+        "imageWeight": 0.32
+      },
+      "little": {
+        "angles": [
+          3,
+          72,
+          104,
+          43
+        ],
+        "imageWeight": 0.32
+      }
+    }
+  },
+  "educationReferences": [
+    "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "https://www.handspeak.com/topic/408/"
+  ],
+  "reviewStatus": "pending-human-review",
+  "interpretation": "Palm-local targets, thumb proportions and hidden depths are reference-guided estimates. Contacts and penetration checks use sampled elliptical pad proxies.",
+  "originalFolder": "../review/letter-x",
+  "before": {
+    "possiblePenetrationRigUnits": {
+      "thumb/middle": 2.67
+    },
+    "jointBendDegrees": {
+      "thumb": [
+        64.5,
+        28.2,
+        32.8
+      ],
+      "index": [
+        7.3,
+        78.3,
+        45.0
+      ],
+      "middle": [
+        64.0,
+        100.6,
+        36.8
+      ],
+      "ring": [
+        82.1,
+        86.5,
+        40.5
+      ],
+      "little": [
+        77.6,
+        79.8,
+        54.1
+      ]
+    },
+    "palmNormalXYZ": [
+      0.9699,
+      0.2014,
+      0.1366
+    ],
+    "contacts": [],
+    "projection": {
+      "visibleThumbTipArea": 50.94,
+      "largestEnclosedSilhouetteHoleArea": 53.42,
+      "areaUnits": "square rig units"
+    }
+  },
+  "after": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        63.8,
+        26.1,
+        30.3
+      ],
+      "index": [
+        7.3,
+        78.3,
+        45.0
+      ],
+      "middle": [
+        64.5,
+        110.2,
+        22.7
+      ],
+      "ring": [
+        79.5,
+        94.7,
+        33.3
+      ],
+      "little": [
+        68.9,
+        97.6,
+        44.1
+      ]
+    },
+    "palmNormalXYZ": [
+      0.992,
+      0.1259,
+      0.0008
+    ],
+    "contacts": [],
+    "projection": {
+      "visibleThumbTipArea": 43.68,
+      "largestEnclosedSilhouetteHoleArea": 36.36,
+      "areaUnits": "square rig units"
+    }
+  }
+}

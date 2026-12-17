@@ -34,8 +34,13 @@ Item {
         PageTitle {
             id: heading
             Layout.fillWidth: true
-            title: page.creating ? "Create an account" : "Sign in to Signroom"
+            title: page.creating ? "Create your account" : "Sign in to SignaLingua"
             subtitle: "Your account is stored on this device."
+        }
+        RowLayout {
+            spacing: 8
+            Image { source: "art/signal.svg"; Layout.preferredWidth: 26; Layout.preferredHeight: 26 }
+            Copy { text: "SignaLingua"; role: "label" }
         }
         RowLayout {
             StudioButton {

@@ -1,0 +1,1152 @@
+{
+  "letter-a": {
+    "id": "letter-a",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/A/A_clip5.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "576eb698af38346566c6c77a1f0f4770b9332f0073b1981bcc0f00aef3f8acbf",
+      "sourceFrame": 52,
+      "adaptation": "Single camera-view frame fitted to rig and rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-a",
+      "revision": "bf36a8157f7a2bc21efd8cf1d1859e7c854bef35007c77181e2005cd03c45212",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-b": {
+    "id": "letter-b",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/B/B_clip5.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "350e7572f9306f3359dbb8b1c2e4dc0d1cb5a88e80af9b5a5464db691071835b",
+      "sourceFrame": 51,
+      "adaptation": "Single camera-view frame fitted to rig and rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-b",
+      "revision": "1ba82d626058dc544cabf23ef509ff782fc308a662fab71b56ed00907dafd44c",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-c": {
+    "id": "letter-c",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/C/C_clip10.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "710d0b7249115201f86b94ec1139536e7f2f74ff81f3ec5af193a142c36c8d44",
+      "sourceFrame": 25,
+      "adaptation": "Single camera-view frame fitted to rig and rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-c",
+      "revision": "8ca71c6c64f3fb0021aa1932697d7b1b2c4e3b07b96308821453cef063e49f93",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-d": {
+    "id": "letter-d",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/D/D_clip5.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "71327ba3eba13b0d107d57dd53d01bb2276c452e51af824d6a2ec057a16aa2ca",
+      "sourceFrame": 17,
+      "adaptation": "Reference-guided pose rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-d",
+      "revision": "5a14f55c903e225bbf686668284022bcfcc50e16e7b1a3faffacdeea5730df61",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-e": {
+    "id": "letter-e",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/E/E_clip8.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "d7677253a5cf6dd26a3cca8fd583cb8b76bf376df11b7c1f3fb4000312b0bdd6",
+      "sourceFrame": 58,
+      "adaptation": "Single camera-view frame fitted to rig and rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-e",
+      "revision": "e8d2637d2c6779938d0184b0f993f0d8c6e279c2350835a32142b7ad87e32b9b",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-f": {
+    "id": "letter-f",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/F/F_clip5.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "51e1e06070b33b62f9c170368f4aa99a3687db8ab26829b5eab1e622fdbd5eca",
+      "sourceFrame": 19,
+      "adaptation": "Reference-guided pose rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-f",
+      "revision": "f712087c919ce0a5f02748ce65697ee8044fec67d6b2dc1b2277cd66671c7f50",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-g": {
+    "id": "letter-g",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/G/G_clip8.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "90e1c1379bf45abf9c426ec176fd27e7a3a443e7c9b9e6a53a841a4f86b2d547",
+      "sourceFrame": 58,
+      "adaptation": "Reference-guided pose rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-g",
+      "revision": "78cde23991e5b03a550ac360a0afa587d0485cca6acda4df48b71626a932798f",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-h": {
+    "id": "letter-h",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/H/H_clip10.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "37372f73737d021fd385e5714061612e4d81e3fbed0de3b73af4b65453a82ee8",
+      "sourceFrame": 62,
+      "adaptation": "Single camera-view frame fitted to rig and rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-h",
+      "revision": "b7cb35a5f356bd1a94ed6a994817cad140067813a9e3d5a475a6f8a5bc6507c8",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-i": {
+    "id": "letter-i",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/I/I_clip5.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "ebbc09617d7c6e9169dbbe4a0d477983414d812a8070ccdd6b7ca057213ced34",
+      "sourceFrame": 18,
+      "adaptation": "Single camera-view frame fitted to rig and rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-i",
+      "revision": "5bcc046ad4769ec51488867d28ccf889b3e8b56b0be00d83d02daf2361238228",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-k": {
+    "id": "letter-k",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/K/K_clip2.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "eb10bbbf22c822e66f8b7b088398d0701fd52db21323bf3d192582841ba2bab6",
+      "sourceFrame": 11,
+      "adaptation": "Reference-guided pose rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-k",
+      "revision": "d425ff399659a7901f0d1b0a7591d5d398303b3cae499c20074494c063e501c4",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-l": {
+    "id": "letter-l",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/L/L_clip5.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "a8a1fcafe6883576df657893386cec47b77ca7c506285a59677c4bdab1472db0",
+      "sourceFrame": 14,
+      "adaptation": "Single camera-view frame fitted to rig and rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-l",
+      "revision": "45ff47f093299aa4ed870745dfb4d0d414eb9bbde05c7cfef7f2bbcc7d3cce27",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-m": {
+    "id": "letter-m",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/M/M_clip6.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "d3b61e03460353df381bf5f26c64fd0887416e87384143ec198eac46c4635b75",
+      "sourceFrame": 57,
+      "adaptation": "Reference-guided pose rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-m",
+      "revision": "6dd53bce2a847cbe9bbd92a808d37295dc12b53a1a68d49f1a6911678da80f97",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "hold",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-n": {
+    "id": "letter-n",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/N/N_clip5.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "ef2c651b582b372d8b351c5105f460ed95e6d695f90a86dcba43d8fb152408e1",
+      "sourceFrame": 51,
+      "adaptation": "Reference-guided pose rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-n",
+      "revision": "56fd76ef1ed7cf89b4bd6b9e4cbbe9c9569a4ff80e0c9b59266196740f24a598",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "hold",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-o": {
+    "id": "letter-o",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/O/O_clip3.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "c97a7455e2f851a50bc30c7d6f273c0d43fd01a1f63c15e6ffc8eef63b3f640d",
+      "sourceFrame": 32,
+      "adaptation": "Reference-guided pose rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-o",
+      "revision": "18c56067576708a8350f83eb80bc0fdea43d69c657c821990a2d4640a31ed42b",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-p": {
+    "id": "letter-p",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/P/P_clip8.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "ada6bc8ad70074db8438607d2edca7dcca81c7ea98fd534276efd56b6177754c",
+      "sourceFrame": 63,
+      "adaptation": "Single camera-view frame fitted to rig and rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-p",
+      "revision": "cc166e1f432fb147ae49d0fc3646a07d3af1540128b2195f535da8d933eb2977",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-q": {
+    "id": "letter-q",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/Q/Q_clip5.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "f5a7dfa99848376cbe7a9513b090b2fac0f114c2240508ef3264d4d4f838e73c",
+      "sourceFrame": 52,
+      "adaptation": "Reference-guided pose rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-q",
+      "revision": "525c4ae8f9a858cad16e2399e4514764fafac55c6cc4a98e0c8266fe67118165",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-r": {
+    "id": "letter-r",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/R/R_clip5.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "a680318d83dad291eafb799689d867fc9390103e265be4c8448873498f46bb7a",
+      "sourceFrame": 55,
+      "adaptation": "Reference-guided pose rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-r",
+      "revision": "7c5c3817f90e9e77e5c9476b1e331cf506e6122e780ce343ebf742eac93eb663",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-s": {
+    "id": "letter-s",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/S/S_clip5.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "1f52595d9a8de3fca3907fd711f992106bfde7ff428c6d623deec000726cd398",
+      "sourceFrame": 48,
+      "adaptation": "Reference-guided pose rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-s",
+      "revision": "659cde509d8fc8b1a2d4ccf0609027cff029cefdc06a10a991e2c3a358728c02",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-t": {
+    "id": "letter-t",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/T/T_clip10.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "e5b666fe42be2d3bc59ed1a46330ad22b41577a975a0a762081bd192cfe2fe69",
+      "sourceFrame": 63,
+      "adaptation": "Reference-guided pose rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-t",
+      "revision": "7284c8c713094952b4eaaa9f3b9815c33d1b613b0ad3b77eb4a1517bbd60edb2",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-u": {
+    "id": "letter-u",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/U/U_clip10.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "8c42b66132be532415489c1f17d864255ef0c9be10dd9d44c281a4d942832ec2",
+      "sourceFrame": 64,
+      "adaptation": "Single camera-view frame fitted to rig and rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-u",
+      "revision": "1cfe5b9a8774ca4a6de982e3507239c0a3f703a96810707667570796ecf7dd16",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-v": {
+    "id": "letter-v",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/V/V_clip5.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "e43059f9c575237ec0ea924f1d51b3383a8770b742ceece2d9cc493cce56f681",
+      "sourceFrame": 56,
+      "adaptation": "Reference-guided pose rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-v",
+      "revision": "ce367ae06247e83d8b9d2e087915df275aa54b612137d48742b7831f98c429d1",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-w": {
+    "id": "letter-w",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/W/W_clip5.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "5025f273693e2890685eb3862fbac07cd52022b67fb910cd060cc4ac9630c6ee",
+      "sourceFrame": 43,
+      "adaptation": "Single camera-view frame fitted to rig and rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-w",
+      "revision": "edb539226093b713db47baab528a19bb3c46c5e683d77718e0ef7ad7149a1c50",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-x": {
+    "id": "letter-x",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/X/X_clip10.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "73dc573b4c368266efb0e9f18173ce463d66eb01d3b0950eb28bb4343df306c4",
+      "sourceFrame": 47,
+      "adaptation": "Reference-guided pose rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-x",
+      "revision": "f77cd4cf3af2bef996cd0152a98cb57c6c82238e859d0a81b6296b7b45e4125d",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-y": {
+    "id": "letter-y",
+    "mode": "isolated-static-hand",
+    "fps": 1,
+    "frameCount": 2,
+    "durationSeconds": 2,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/Y/Y_clip5.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3, official ASL_dynamic.zip",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "b97e73a6011412b67c32483512c53e52b513105d3b0aa14d66b295a571e55604",
+      "sourceFrame": 60,
+      "adaptation": "Single camera-view frame fitted to rig and rendered as a two-second hold."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-y",
+      "revision": "d868f1156fc1f0bdefe359134d2da2083594530a1110e4315d95ef9398accc50",
+      "fps": 1
+    },
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-j": {
+    "id": "letter-j",
+    "mode": "isolated-dynamic-hand",
+    "fps": 30.0,
+    "frameCount": 83,
+    "durationSeconds": 2.7666666666666666,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/J/J_clip3.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "e76cc56e2c3eae974fadfd9dc3907ae5a7a77f4a780690af4d43e4552b959510",
+      "sourceFrameRange": [
+        14,
+        24
+      ],
+      "adaptation": "Beginner pacing with interpolated source-fitted poses.",
+      "teachingSourceFrameRange": [
+        17,
+        24
+      ]
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-j",
+      "revision": "7e2339b66012ca69fe0b0849bf3ae0577b5ef938eaf2c4c8edabe142dcddd493",
+      "fps": 30.0
+    },
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "prototype": true,
+    "qcDisposition": "pending-review",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "letter-z": {
+    "id": "letter-z",
+    "mode": "isolated-dynamic-hand",
+    "fps": 30.0,
+    "frameCount": 45,
+    "durationSeconds": 1.5,
+    "width": 768,
+    "height": 768,
+    "provenance": {
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/Z/Z_clip2.avi",
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange, SignAlphaSet V3 (2025), Mendeley Data",
+      "sha256": "34ab1b6dd186c9731c27d94d9a73bad420dc71ba148eb9ec52e083f2d0dbd1ba",
+      "sourceFrameRange": [
+        41,
+        85
+      ],
+      "adaptation": "Camera-aligned articulated hand reconstruction at source speed."
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "asset": {
+      "type": "frames",
+      "path": "alphabet/letter-z",
+      "revision": "eb45fc735f70039d40e07d2ca39caa91c5058c105aedcfaf36ecda9f333e8d7f",
+      "fps": 30.0
+    },
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {
+      "33": [
+        "Possible V2 index/middle overlap (3.19 rig units)"
+      ],
+      "34": [
+        "Possible V2 index/middle overlap (2.87 rig units)"
+      ],
+      "35": [
+        "Possible V2 index/middle overlap (4.1 rig units)"
+      ],
+      "41": [
+        "Possible V2 index/middle overlap (3.71 rig units)"
+      ],
+      "42": [
+        "Possible V2 index/middle overlap (3.2 rig units)"
+      ],
+      "44": [
+        "Possible V2 index/middle overlap (3.09 rig units)"
+      ],
+      "45": [
+        "Possible V2 index/middle overlap (3.59 rig units)"
+      ]
+    },
+    "prototype": true,
+    "qcDisposition": "hold",
+    "surfaceStyle": "anatomical-v2"
+  },
+  "hello": {
+    "id": "hello",
+    "fps": 30,
+    "frameCount": 49,
+    "durationSeconds": 1.6333333333333333,
+    "width": 512,
+    "height": 512,
+    "provenance": {
+      "version": 1,
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3",
+      "permission": "Audit",
+      "sourceFile": "HELLO_clip4-window.avi",
+      "sha256": "e1d3dd9d53c3e36f04012c36ea906ea29df059045b4123c95ad4af790c4228da",
+      "mirroredInput": false,
+      "width": 640,
+      "height": 480,
+      "timing": "opencv_pos_msec",
+      "detector": "MediaPipe Holistic 0.10.21",
+      "trackingStabilized": true,
+      "oneHandedActiveSide": "right",
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/HELLO/HELLO_clip4.avi",
+      "landmarkCacheSha256": "8f21a6982799def304c78897273f6c8d168f604daf49cff741eb9b9b7b8e143e",
+      "sourceFrameRange": [
+        30,
+        57
+      ],
+      "sourceFps": 30,
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "startHoldFrames": 9,
+      "endHoldFrames": 12
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "motionQualityWarnings": {},
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "inspectionMotion": "poses.json",
+    "camera": {
+      "origin": [
+        -4.833017561685779,
+        0.0
+      ],
+      "extent": 777.6660351233716
+    },
+    "asset": {
+      "type": "frames",
+      "path": "words/hello",
+      "revision": "190d330a7a04b8eba35273c2408f42774ebdc6c3687e9359983f75e513fe8093",
+      "fps": 30
+    },
+    "mode": "upper-body-word",
+    "prototype": true,
+    "qcDisposition": "hold",
+    "qcWarning": "Temple spacing and palm orientation await qualified review."
+  },
+  "yes": {
+    "id": "yes",
+    "fps": 30,
+    "frameCount": 62,
+    "durationSeconds": 2.066666666666667,
+    "width": 512,
+    "height": 512,
+    "provenance": {
+      "version": 1,
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3",
+      "permission": "Audit",
+      "sourceFile": "YES_clip3-window.avi",
+      "sha256": "6e2122a412c22a7debdf6502a9a1d2537f7096359583781f8b898de4709ff82d",
+      "mirroredInput": false,
+      "width": 640,
+      "height": 480,
+      "timing": "opencv_pos_msec",
+      "detector": "MediaPipe Holistic 0.10.21",
+      "trackingStabilized": true,
+      "oneHandedActiveSide": "right",
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/YES/YES_clip3.avi",
+      "landmarkCacheSha256": "732e57498612ce8a6c85c4d067f40e04560560545bb45bc507060b039cb58f54",
+      "sourceFrameRange": [
+        65,
+        105
+      ],
+      "sourceFps": 30,
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "startHoldFrames": 9,
+      "endHoldFrames": 12
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "motionQualityWarnings": {},
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "inspectionMotion": "poses.json",
+    "camera": {
+      "origin": [
+        -4.408653803591051,
+        0.0
+      ],
+      "extent": 776.8173076071821
+    },
+    "asset": {
+      "type": "frames",
+      "path": "words/yes",
+      "revision": "dbfefaebe87ebe98b25a5c6445068de04fb496aa3ca2291019e774d02508d93b",
+      "fps": 30
+    },
+    "mode": "upper-body-word",
+    "prototype": true,
+    "qcDisposition": "hold",
+    "qcWarning": "The fist orientation and wrist rhythm await qualified review."
+  },
+  "thank-you": {
+    "id": "thank-you",
+    "fps": 30,
+    "frameCount": 40,
+    "durationSeconds": 1.3333333333333333,
+    "width": 512,
+    "height": 512,
+    "provenance": {
+      "version": 1,
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3",
+      "permission": "Audit",
+      "sourceFile": "THANKYOU_clip9-window.avi",
+      "sha256": "66f67cfb1b9a6a9b53127da2286908efcd95edc464c0163225dbb7b362aa7c83",
+      "mirroredInput": false,
+      "width": 640,
+      "height": 480,
+      "timing": "opencv_pos_msec",
+      "detector": "MediaPipe Holistic 0.10.21",
+      "trackingStabilized": true,
+      "oneHandedActiveSide": "right",
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/THANKYOU/THANKYOU_clip9.avi",
+      "landmarkCacheSha256": "efef468490fdbd80154800f1813ecd42bd50e1302f4d2690b276aeb1ae7410cb",
+      "sourceFrameRange": [
+        33,
+        51
+      ],
+      "sourceFps": 30,
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "startHoldFrames": 9,
+      "endHoldFrames": 12
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "motionQualityWarnings": {},
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "inspectionMotion": "poses.json",
+    "camera": {
+      "origin": [
+        -0.47088169401143887,
+        0.0
+      ],
+      "extent": 768.9417633880229
+    },
+    "asset": {
+      "type": "frames",
+      "path": "words/thank-you",
+      "revision": "a9f242cf74734dde1d1ac602e3689fede2bfc626447da69fd60287a222146788",
+      "fps": 30
+    },
+    "mode": "upper-body-word",
+    "prototype": true,
+    "qcDisposition": "hold",
+    "qcWarning": "The near-chin position and forward depth were reconstructed and await qualified review."
+  },
+  "sorry": {
+    "id": "sorry",
+    "fps": 30,
+    "frameCount": 51,
+    "durationSeconds": 1.7,
+    "width": 512,
+    "height": 512,
+    "provenance": {
+      "version": 1,
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3",
+      "permission": "Audit",
+      "sourceFile": "SORRY_clip3-window.avi",
+      "sha256": "f37ebe3f07d8007c3fdb40801dbba87913b68bef6e7affdb05b90f99cb2abf2e",
+      "mirroredInput": false,
+      "width": 480,
+      "height": 640,
+      "timing": "opencv_pos_msec",
+      "detector": "MediaPipe Holistic 0.10.21",
+      "trackingStabilized": true,
+      "oneHandedActiveSide": "right",
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/SORRY/SORRY_clip3.avi",
+      "landmarkCacheSha256": "fde6e213086947f9a203ed14fed58d205dc3bf39fc00c414798f75398daab242",
+      "sourceFrameRange": [
+        30,
+        59
+      ],
+      "sourceFps": 30,
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "sourceRotationDegreesClockwise": 90,
+      "startHoldFrames": 9,
+      "endHoldFrames": 12
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "motionQualityWarnings": {},
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "inspectionMotion": "poses.json",
+    "camera": {
+      "origin": [
+        -2.795007427474445,
+        0.0
+      ],
+      "extent": 773.5900148549489
+    },
+    "asset": {
+      "type": "frames",
+      "path": "words/sorry",
+      "revision": "2f3f1391b6916ecbd41931eb9c94572ed77a074b0a82e427af2a19a2ef31eeb1",
+      "fps": 30
+    },
+    "mode": "upper-body-word",
+    "prototype": true,
+    "qcDisposition": "hold",
+    "qcWarning": "The fist path was fitted to the chest plane. Contact depth awaits qualified review."
+  },
+  "no": {
+    "id": "no",
+    "fps": 30,
+    "frameCount": 50,
+    "durationSeconds": 1.6666666666666667,
+    "width": 512,
+    "height": 512,
+    "provenance": {
+      "version": 1,
+      "source": "SignAlphaSet V3, DOI 10.17632/8fmvr9m98w.3",
+      "permission": "Audit",
+      "sourceFile": "NO_clip5-window.avi",
+      "sha256": "517985cdec86fa05a61a67d99f6ba3abb13f515f44ebad9f2cc057b48bfbcf88",
+      "mirroredInput": false,
+      "width": 640,
+      "height": 480,
+      "timing": "opencv_pos_msec",
+      "detector": "MediaPipe Holistic 0.10.21",
+      "trackingStabilized": true,
+      "oneHandedActiveSide": "right",
+      "archive": "ASL_dynamic.zip",
+      "member": "ASL_dynamic/NO/NO_clip5.avi",
+      "landmarkCacheSha256": "dc1c19c96e19bdb4e286df2ec84b884a022145ac53dd948e9e5b9b14402f13bc",
+      "sourceFrameRange": [
+        68,
+        96
+      ],
+      "sourceFps": 30,
+      "credit": "Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "startHoldFrames": 9,
+      "endHoldFrames": 12
+    },
+    "reviewed": false,
+    "reviewStatus": "pending-human-review",
+    "motionQualityWarnings": {},
+    "transparentGapFrames": [],
+    "geometryReviewFrames": {},
+    "inspectionMotion": "poses.json",
+    "camera": {
+      "origin": [
+        -4.476026918657226,
+        0.0
+      ],
+      "extent": 776.9520538373145
+    },
+    "asset": {
+      "type": "frames",
+      "path": "words/no",
+      "revision": "99a0dd592890c48ba4f32b7a9d836b816d500a2004fb4979ffb45eb01160b01f",
+      "fps": 30
+    },
+    "mode": "upper-body-word",
+    "prototype": true,
+    "qcDisposition": "hold",
+    "qcWarning": "The finger-to-thumb closures were reconstructed and await qualified review."
+  }
+}

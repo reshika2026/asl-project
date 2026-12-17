@@ -10,7 +10,7 @@ ApplicationWindow {
     minimumWidth: 780
     minimumHeight: 620
     visible: true
-    title: "Signroom • ASL studio"
+    title: "SignaLingua · ASL studio"
     color: Theme.paper
 
     property string route: "welcome"
@@ -22,6 +22,28 @@ ApplicationWindow {
     property string prompt: ""
     property string messageDraft: ""
     property int libraryVersion: 0
+
+    onActiveFocusItemChanged: {
+        if (inWorkspace)
+            Qt.callLater(revealWorkspaceFocus)
+    }
+    function revealWorkspaceFocus() {
+        const flick = viewport.contentItem
+        const item = activeFocusItem
+        if (!item || !flick || !flick.contentItem)
+            return
+        const name = item.objectName
+        if (!name.startsWith("player") &&
+                !(route === "learn" && (name.startsWith("lesson-") || name.startsWith("library"))))
+            return
+        const top = item.mapToItem(flick.contentItem, 0, 0).y
+        const bottom = top + item.height
+        if (top < flick.contentY)
+            flick.contentY = Math.max(0, top - 8)
+        else if (bottom > flick.contentY + viewport.availableHeight)
+            flick.contentY = Math.min(Math.max(0, flick.contentHeight - viewport.availableHeight),
+                                      bottom - viewport.availableHeight + 8)
+    }
 
     function go(next) {
         if (route === next || (!studio.accountName && next !== "welcome" && next !== "account"))
@@ -76,33 +98,37 @@ ApplicationWindow {
         Rectangle {
             visible: window.inWorkspace
             Layout.fillHeight: true
-            Layout.preferredWidth: window.width < 1000 ? 186 : 216
+            Layout.preferredWidth: window.width < 1000 ? 192 : 216
             color: Theme.rail
             Rectangle { width: 1; height: parent.height; anchors.right: parent.right; color: Theme.line }
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 16
-                spacing: 6
+                spacing: 5
                 RowLayout {
                     Layout.fillWidth: true
                     Layout.topMargin: 10
-                    Layout.bottomMargin: 26
-                    spacing: 9
-                    Rectangle {
-                        Layout.preferredWidth: 36
-                        Layout.preferredHeight: 36
-                        radius: 10
-                        color: Theme.stage
-                        Text {
-                            anchors.centerIn: parent
-                            text: "S"
-                            font.family: "Georgia"
-                            font.italic: true
-                            font.pixelSize: 27
-                            color: "#E8DAFF"
-                        }
+                    Layout.bottomMargin: 18
+                    Layout.leftMargin: 5
+                    spacing: 10
+                    Image {
+                        Layout.preferredWidth: 40
+                        Layout.preferredHeight: 40
+                        source: "art/signal.svg"
                     }
-                    Copy { text: "Signroom"; font.pixelSize: 23; font.weight: Font.DemiBold }
+                    ColumnLayout {
+                        spacing: 0
+                        Copy { text: "SignaLingua"; font.pixelSize: 19; font.weight: Font.Bold }
+                        Copy { text: "ASL studio"; role: "muted"; font.pixelSize: 12 }
+                    }
+                }
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.bottomMargin: 10
+                    Layout.leftMargin: 5
+                    Layout.rightMargin: 5
+                    implicitHeight: 1
+                    color: Theme.line
                 }
                 Repeater {
                     id: navRepeater
@@ -118,9 +144,11 @@ ApplicationWindow {
                         objectName: "nav-" + modelData.route
                         Layout.fillWidth: true
                         quiet: true
+                        navItem: true
                         alignLeft: true
-                        leftPadding: 10
-                        rightPadding: 8
+                        leftPadding: 13
+                        rightPadding: 5
+                        labelColor: selected ? Theme.actionHover : Theme.ink
                         text: modelData.name
                         symbol: "art/" + modelData.icon + ".svg"
                         selected: window.route === modelData.route ||
@@ -134,7 +162,10 @@ ApplicationWindow {
                     objectName: "nav-settings"
                     Layout.fillWidth: true
                     quiet: true
+                    navItem: true
                     alignLeft: true
+                    leftPadding: 13
+                    labelColor: selected ? Theme.actionHover : Theme.ink
                     text: "Settings"
                     symbol: "art/settings.svg"
                     selected: window.route === "settings"

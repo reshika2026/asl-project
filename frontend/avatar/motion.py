@@ -6,7 +6,8 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from .rig import Arm, DIGITS, Pose, basis, mix, neutral, pose_joints, hand_joints, unit
+from .quality import pose_issues
+from .rig import Arm, DIGITS, Pose, basis, blend_direction, mix, neutral, unit
 
 POSE_POINTS = {"right": (12, 14, 16), "left": (11, 13, 15)}
 CHAINS = ((1, 2, 3, 4), (5, 6, 7, 8), (9, 10, 11, 12),
@@ -32,7 +33,10 @@ class Motion:
         # A dropped timestamp or absent pose defines a gap. Do not hold or invent a pose.
         if next_frame is None or (not self.technical and interval > .15):
             return None
-        return mix(frame, next_frame, (seconds - self.times[index]) / interval)
+        weight = (seconds - self.times[index]) / interval
+        if self.technical:
+            weight = weight * weight * (3 - 2 * weight)
+        return mix(frame, next_frame, weight)
 
     def save(self, path):
         with path.open("x", encoding="utf-8") as stream:
@@ -85,6 +89,29 @@ def facial_motion(face):
     return f
 
 
+def limit_digit_twist(directions):
+    """Bound large sideways excursions at a tracked finger's distal joints."""
+    hinge = np.cross(directions[0], [0, 0, 1.])
+    if np.linalg.norm(hinge) < .22:
+        # A finger already pointed into the palm has no reliable MCP heading.
+        return directions, False
+    hinge = unit(hinge)
+    adjusted = list(directions)
+    changed = False
+    for index, limit in ((1, 30.), (2, 26.)):
+        direction = directions[index]
+        sideways = np.dot(direction, hinge)
+        ceiling = np.sin(np.radians(limit))
+        in_plane = direction - sideways*hinge
+        if abs(sideways) > ceiling:
+            # Use the proximal direction only in the degenerate case where
+            # the tracker placed the segment exactly along the hinge axis.
+            axis = unit(in_plane) if np.linalg.norm(in_plane) > .001 else directions[0]
+            adjusted[index] = axis*np.cos(np.radians(limit)) + np.sign(sideways)*hinge*ceiling
+            changed = True
+    return adjusted, changed
+
+
 def arm_from_track(body, hand, side, scale, warnings):
     shoulder, elbow, wrist = body[list(POSE_POINTS[side])]
     if not np.isfinite(hand).all():
@@ -109,6 +136,10 @@ def arm_from_track(body, hand, side, scale, warnings):
         local_directions = [local.T @ unit(direction) for direction in directions]
         if any(np.dot(a, b) < -.48 for a, b in zip(local_directions, local_directions[1:])):
             warnings.append(f"{side} {digit} has an extreme bend; verify tracking and contact.")
+        if digit != "thumb":
+            local_directions, constrained = limit_digit_twist(local_directions)
+            if constrained:
+                warnings.append(f"{side} {digit}: large sideways joint rotation limited; verify the source.")
         fingers.append([direction.tolist() for direction in local_directions])
     # Wrist x/y from detailed hand tracking, wrist depth from the body tracker.
     wrist[:2] = hand[0, :2]
@@ -116,13 +147,74 @@ def arm_from_track(body, hand, side, scale, warnings):
                Rotation.from_matrix(palm_basis).as_quat().tolist(), fingers)
 
 
-def retarget(path: Path):
+def stabilize(frames, times):
+    """Attenuate small isolated tracking reversals in near-stationary joints.
+
+    Interior XYZ and rotational samples are checked against both immediate
+    neighbors. Endpoints, gaps, sustained changes and large excursions keep
+    their source values. Blink and mouth tracks keep every sample.
+    """
+    from copy import deepcopy
+
+    def angle(a, b):
+        return np.degrees(np.arccos(np.clip(np.dot(unit(a), unit(b)), -1, 1)))
+
+    def quiet(a, sample, b, expected, metric, low, high):
+        deviation = metric(sample, expected)
+        return low < deviation < high and metric(a, b) < min(high*.45, deviation*.65)
+
+    result = list(frames)
+    for i in range(1, len(frames)-1):
+        a, sample, b = frames[i-1:i+2]
+        left, right = times[i]-times[i-1], times[i+1]-times[i]
+        if a is None or sample is None or b is None or not (0 < left <= .09 and 0 < right <= .09):
+            continue
+        expected = mix(a, b, left/(left+right))
+        output = deepcopy(sample)
+        distance = lambda x, y: np.linalg.norm(np.subtract(x, y))
+        if quiet(a.shift, sample.shift, b.shift, expected.shift, distance, .65, 5):
+            output.shift = ((np.asarray(sample.shift)+expected.shift)/2).tolist()
+        for side, arm in output.arms.items():
+            previous, following, middle = (pose.arms[side] for pose in (a, b, expected))
+            for name in ("upper", "lower"):
+                value, target = getattr(arm, name), getattr(middle, name)
+                if quiet(getattr(previous, name), value, getattr(following, name), target, angle, .45, 5):
+                    setattr(arm, name, blend_direction(value, target, .5).tolist())
+            rotation = lambda v: Rotation.from_quat(v)
+            quaternion_distance = lambda x, y: np.degrees((rotation(x).inv()*rotation(y)).magnitude())
+            if quiet(previous.palm, arm.palm, following.palm, middle.palm, quaternion_distance, .55, 5):
+                base = rotation(arm.palm)
+                arm.palm = (base*Rotation.from_rotvec((base.inv()*rotation(middle.palm)).as_rotvec()*.5)).as_quat().tolist()
+            for index, chain in enumerate(arm.fingers):
+                old, new, target = (p.fingers[index] for p in (previous, following, middle))
+                # Preserve a fast handshape change anywhere in this chain.
+                if max(angle(x, y) for x, y in zip(chain, target)) >= 4:
+                    continue
+                for j, direction in enumerate(chain):
+                    if quiet(old[j], direction, new[j], target[j], angle, .65, 4):
+                        chain[j] = blend_direction(direction, target[j], .35).tolist()
+        result[i] = output
+    return result
+
+
+def retarget(path: Path, *, stabilize_tracking=True, active_side=None, frame_range=None):
+    """Retarget a capture. Opt into active_side only for a confirmed one-handed sign."""
+    if active_side is not None and active_side not in POSE_POINTS:
+        raise ValueError("The active signing side must be left or right.")
     with np.load(path, allow_pickle=False) as data:
         meta = json.loads(str(data["metadata"]))
         times = data["times"].tolist()
         width, height = meta["width"], meta["height"]
         groups = {name: data[name].copy() for name in ("pose", "right", "left", "face")}
-    required = [point for chain in POSE_POINTS.values() for point in chain]
+    if frame_range is not None:
+        start, end = frame_range
+        if not 0 <= start <= end < len(times):
+            raise ValueError("The frame range is outside the landmark capture.")
+        times = [time-times[start] for time in times[start:end+1]]
+        groups = {name: values[start:end+1] for name, values in groups.items()}
+    inactive_side = next((side for side in POSE_POINTS if side != active_side), None) if active_side else None
+    required = [11, 12, *POSE_POINTS[active_side][1:]] if active_side else [
+        point for chain in POSE_POINTS.values() for point in chain]
     examples = groups["pose"][:, [12, 11], :]
     visible = np.isfinite(examples).all(axis=(1, 2)) & np.all(examples[:, :, 3] >= .55, axis=1)
     shoulder_tracks = examples[visible, :, :2] * [width, height]
@@ -156,21 +248,41 @@ def retarget(path: Path):
             move = (shoulder[:2] - center) * 216 / scale
             if np.max(np.abs(move)) > 130:
                 warnings.append("Large torso translation may leave the canvas.")
-            arms = {side: arm_from_track(body, coordinates(groups[side][index], width, height),
-                                         side, scale, warnings) for side in POSE_POINTS}
-            pose = Pose(arms, [*move.tolist(), 0.], [yaw, forward_tilt, roll],
+            arms = {}
+            body_rotation = [yaw, forward_tilt, roll]
+            for side, chain in POSE_POINTS.items():
+                try:
+                    if side == inactive_side and (not np.isfinite(raw[list(chain)]).all()
+                                                  or min(raw[list(chain), 3]) < .55):
+                        raise ValueError("unreliable inactive arm")
+                    arms[side] = arm_from_track(body, coordinates(groups[side][index], width, height),
+                                                side, scale, warnings)
+                except ValueError:
+                    if side != inactive_side:
+                        raise
+                    rest = neutral().arms[side]
+                    rotation = Rotation.from_euler("YXZ", body_rotation, degrees=True)
+                    rest.upper = rotation.apply(rest.upper).tolist()
+                    rest.lower = rotation.apply(rest.lower).tolist()
+                    rest.palm = (rotation*Rotation.from_quat(rest.palm)).as_quat().tolist()
+                    arms[side] = rest
+                    warnings.append(f"{side} inactive arm held in a relaxed pose.")
+            pose = Pose(arms, [*move.tolist(), 0.], body_rotation,
                         facial_motion(coordinates(groups["face"][index], width, height)))
-            contacts = [np.vstack(hand_joints(arms[side], side, pose_joints(pose, side)[-1]))
-                        for side in POSE_POINTS]
-            offsets = contacts[0][:, None] - contacts[1][None, :]
-            if np.any((np.linalg.norm(offsets[:, :, :2], axis=2) < 21) & (abs(offsets[:, :, 2]) < 31)):
-                warnings.append("Hands overlap at ambiguous relative depth; inspect contact and ordering.")
         except ValueError as error:
             pose = None
             warnings.append(str(error))
         frames.append(pose)
         if warnings:
             audit[str(index)] = warnings
+    if stabilize_tracking:
+        frames = stabilize(frames, times)
+    for index, frame in enumerate(frames):
+        if frame is not None and (issues := list(pose_issues(frame))):
+            audit.setdefault(str(index), []).extend(issues)
+    meta["trackingStabilized"] = stabilize_tracking
+    if active_side:
+        meta["oneHandedActiveSide"] = active_side
     audit["global"] = [
         "Monocular z is estimated. Review contact, palm rotation, facial expression and occlusion.",
         "Fixed limb and finger lengths can change exact source contact. Correct the editable pose before approval.",

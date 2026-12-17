@@ -10,6 +10,9 @@ UPPER, FOREARM = 157.0, 137.0
 BASES = ((-25, 18, 1), (-24, 69, 0), (-6, 76, 0), (13, 72, 0), (30, 62, 0))
 LENGTHS = ((28, 22, 18), (35, 21, 16), (39, 25, 17), (36, 23, 15), (29, 18, 13))
 RADII = ((15, 12, 10, 8), (11, 9, 8, 6), (11, 9, 8, 6), (10, 9, 8, 6), (9, 8, 7, 5))
+# Surface cross-sections are shared with the contact diagnostic.
+FINGER_WIDTHS = ((13.6, 10.7, 8.9, 6.6), (9.5, 8.7, 7.5, 6.2),
+                 (10, 9.1, 7.8, 6.6), (9.4, 8.4, 7.1, 6.0), (8.5, 7.5, 6.3, 5.3))
 ORIGIN = (384, 299, 0)
 
 
@@ -38,6 +41,13 @@ class Arm:
     palm: list                 # xyzw quaternion for the across/forward basis.
     fingers: list              # Five chains of three local unit directions.
     layer: float = 0.0         # Optional paint depth offset, in rig units.
+    thumb_scale = 1.0
+
+
+@dataclass
+class StaticArm(Arm):
+    """An isolated hand can retain a source-specific thumb proportion."""
+    thumb_scale: float = 1.0
 
 
 @dataclass
@@ -116,9 +126,10 @@ def hand_joints(arm, side, wrist):
     for index, base in enumerate(BASES):
         points = [np.asarray(wrist) + transform @ base]
         previous = digit_angles(index)[0]
+        scale = arm.thumb_scale if index == 0 else 1.
         for direction, length, limit in zip(arm.fingers[index], LENGTHS[index], (110, 118, 90)):
             previous = constrained_direction(previous, direction, limit)
-            points.append(points[-1] + transform @ previous * length)
+            points.append(points[-1] + transform @ previous * (length*scale))
         chains.append(np.array(points))
     return chains
 
@@ -140,6 +151,12 @@ def mix(a, b, weight):
                          blend_direction(x.lower, y.lower, weight).tolist(),
                          palm.as_quat().tolist(), fingers,
                          linear(x.layer, y.layer))
-    return Pose(arms, [linear(x, y) for x, y in zip(a.shift, b.shift)],
-                [linear(x, y) for x, y in zip(a.body, b.body)],
-                {key: linear(a.face[key], b.face[key]) for key in a.face})
+    def angle(x, y):
+        return x + weight * ((y-x+180) % 360-180)
+
+    start = body_basis(a)
+    turn = Rotation.from_matrix(start.T @ body_basis(b)).as_rotvec()
+    body = (Rotation.from_matrix(start) * Rotation.from_rotvec(turn * weight)).as_euler("YXZ", degrees=True)
+    face = {key: (angle(a.face[key], b.face[key]) if key in ("roll", "yaw", "pitch")
+                  else linear(a.face[key], b.face[key])) for key in a.face}
+    return Pose(arms, [linear(x, y) for x, y in zip(a.shift, b.shift)], body.tolist(), face)

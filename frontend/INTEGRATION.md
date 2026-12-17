@@ -6,7 +6,9 @@ The shell starts in `frontend/__main__.py`. `Controller` exposes Qt properties, 
 
 See the [avatar authoring guide](avatar/README.md) for offline extraction, rig editing, transparent PNG export, development preview, and review.
 
-Put reviewed clips under `frontend/assets/` and create `frontend/assets/teaching.json`. Keys match IDs in `catalog.json` or `letter-a` through `letter-z`. The shipped catalog contains English browsing labels and meanings. It has no finalized teaching assets.
+Teaching clips live under `frontend/assets/` and resolve through `frontend/assets/teaching.json`. Keys match IDs in `catalog.json` or `letter-a` through `letter-z`. The alphabet lessons play [unreviewed prototype demonstrations](avatar/ALPHABET_PILOTS.md#install-or-replace-alphabet-demonstrations), including source-timed motion for J and Z. M and N show a QC warning.
+
+The alphabet clips are articulated reconstructions of SignAlphaSet V3 recordings by Bindu Garg, Manisha Kasar, Achyut Kashyap, Amber Vats, Gunjan Sharma and Aditya Hange. Each teaching entry records its original archive member and source frame. [SignAlphaSet V3](https://doi.org/10.17632/8fmvr9m98w.3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ```json
 {

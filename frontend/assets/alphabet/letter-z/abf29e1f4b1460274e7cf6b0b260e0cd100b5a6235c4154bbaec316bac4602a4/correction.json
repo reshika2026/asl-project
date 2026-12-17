@@ -1,0 +1,22 @@
+{
+  "disposition": "candidate",
+  "alternate": "ASL_dynamic/Z/Z_clip8.avi",
+  "issues": [],
+  "selection": "Frame 41 follows the previous pass. Frame 85 ends the bottom stroke before the next return. Clip 2 shows the three strokes more clearly than the alternate.",
+  "checkpoints": [
+    41,
+    51,
+    55,
+    56,
+    57,
+    66,
+    76,
+    85
+  ],
+  "references": [
+    "https://www.lifeprint.com/asl101/topics/signingnotes.htm",
+    "https://www.handspeak.com/topic/408/",
+    "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+  ],
+  "notes": "Landmarks and handedness are model estimates in the source camera view. Palm depth, occluded joints and contact are reconstructed. The shared wrist path uses detector XY with no temporal interpolation."
+}

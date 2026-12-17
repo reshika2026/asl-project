@@ -1,0 +1,179 @@
+{
+  "source": {
+    "member": "ASL_dynamic/N/N_clip5.avi",
+    "frame": 51,
+    "side": "right",
+    "baselineFrameSha256": "810aff1ad51324b852dacf37b9f279c3bd1026104734c09c60b7166a15d3ddad"
+  },
+  "alternates": [
+    {
+      "member": "ASL_dynamic/N/N_clip10.avi",
+      "frame": 63
+    },
+    {
+      "member": "ASL_dynamic/N/N_clip2.avi",
+      "frame": 16
+    },
+    {
+      "member": "ASL_dynamic/N/N_clip4.avi",
+      "frame": 51
+    },
+    {
+      "member": "ASL_dynamic/N/N_clip8.avi",
+      "frame": 58
+    }
+  ],
+  "cause": "The tracked tip is visible but weak fitted depth and thumb reach hide it under the curled middle finger.",
+  "finding": "Reconstructed a thumb tip between middle and ring. The small visible tip remains difficult to recognize beside M or T at lesson size.",
+  "disposition": "hold",
+  "guide": {
+    "thumbScale": 1.15,
+    "palmRotationDegrees": [
+      -19,
+      8,
+      0
+    ],
+    "digits": {
+      "thumb": {
+        "joints": [
+          [
+            -18,
+            46,
+            13
+          ],
+          [
+            -7,
+            68,
+            25
+          ],
+          [
+            8,
+            86,
+            32
+          ]
+        ],
+        "imageWeight": 0.24,
+        "targetWeight": 2.6
+      },
+      "index": {
+        "angles": [
+          -10,
+          56,
+          112,
+          12
+        ],
+        "imageWeight": 0.55
+      },
+      "middle": {
+        "angles": [
+          -9,
+          63,
+          110,
+          10
+        ],
+        "imageWeight": 0.55
+      },
+      "ring": {
+        "angles": [
+          10,
+          94,
+          87,
+          5
+        ],
+        "imageWeight": 0.65
+      }
+    }
+  },
+  "educationReferences": [
+    "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "https://www.handspeak.com/topic/408/"
+  ],
+  "reviewStatus": "pending-human-review",
+  "interpretation": "Palm-local targets, thumb proportions and hidden depths are reference-guided estimates. Contacts and penetration checks use sampled elliptical pad proxies.",
+  "originalFolder": "../qc-hold/letter-n",
+  "before": {
+    "possiblePenetrationRigUnits": {
+      "thumb/middle": 5.44,
+      "thumb/ring": 4.84
+    },
+    "jointBendDegrees": {
+      "thumb": [
+        39.2,
+        32.5,
+        12.2
+      ],
+      "index": [
+        49.9,
+        115.0,
+        0.1
+      ],
+      "middle": [
+        48.3,
+        115.0,
+        10.7
+      ],
+      "ring": [
+        90.9,
+        91.2,
+        0.9
+      ],
+      "little": [
+        93.5,
+        82.7,
+        16.6
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.1996,
+      0.396,
+      0.8963
+    ],
+    "contacts": [],
+    "projection": {
+      "visibleThumbTipArea": 0.0,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  },
+  "after": {
+    "possiblePenetrationRigUnits": {},
+    "jointBendDegrees": {
+      "thumb": [
+        52.6,
+        11.3,
+        12.1
+      ],
+      "index": [
+        76.9,
+        110.3,
+        6.4
+      ],
+      "middle": [
+        67.6,
+        103.3,
+        10.2
+      ],
+      "ring": [
+        93.8,
+        84.5,
+        0.6
+      ],
+      "little": [
+        93.5,
+        82.7,
+        16.6
+      ]
+    },
+    "palmNormalXYZ": [
+      -0.2366,
+      0.0478,
+      0.9704
+    ],
+    "contacts": [],
+    "projection": {
+      "visibleThumbTipArea": 56.07,
+      "largestEnclosedSilhouetteHoleArea": 0.0,
+      "areaUnits": "square rig units"
+    }
+  }
+}

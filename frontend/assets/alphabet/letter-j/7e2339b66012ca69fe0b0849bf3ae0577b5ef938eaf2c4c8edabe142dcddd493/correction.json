@@ -1,0 +1,13 @@
+{
+  "disposition": "candidate",
+  "sourceMotionSha256": "4f260e4b02ebbab0718412b14800082ec78893a6729cac910b0e617d80d393e0",
+  "phaseSeconds": {
+    "start": 0.75,
+    "movement": 1.25,
+    "end": 0.75
+  },
+  "notes": "Frame 17 captures the raised little finger just before the sweep. Frame 24 ends the hook before the next repetition. Frame 23's fitted roll was damped to reduce an isolated depth excursion. Intermediate joints are interpolated estimates from the source-speed fit, with projected little-finger and thumb-clearance constraints.",
+  "surfaceStyle": "anatomical-v2",
+  "baselineRevision": "fe27b77de245f6f693683c900f0e31d496776229ce4d30d9879d82c7b2681bb8",
+  "reviewStatus": "pending-human-review"
+}

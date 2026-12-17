@@ -1,58 +1,104 @@
-import QtQuick
+﻿import QtQuick
 import QtQuick.Layouts
 
 ColumnLayout {
     id: page
     required property var shell
-    function takeFocus() { heading.takeFocus() }
+    readonly property var tabs: ["Discover", "Alphabet", "Pathways", "Saved", "History"]
     readonly property var topics: ["All topics", "Greetings", "Introductions", "Politeness", "Getting help", "Everyday words"]
+    readonly property bool home: shell.libraryTab === "Discover" && shell.search.length === 0
     readonly property var entries: {
         let version = shell.libraryVersion
-        let visibleEntries = studio.library(shell.libraryTab, shell.search)
+        const results = studio.library(shell.libraryTab, shell.search)
         return shell.libraryTab === "Pathways" && shell.pathway !== "All topics"
-                ? visibleEntries.filter(entry => entry.category === shell.pathway) : visibleEntries
+                ? results.filter(entry => entry.category === shell.pathway) : results
     }
-    readonly property bool home: shell.libraryTab === "Discover" && shell.search.length === 0
-    spacing: 17
+    property int localHour: new Date().getHours()
 
-    PageTitle {
-        id: heading
-        Layout.fillWidth: true
-        title: "Learn ASL"
-        subtitle: "Find an expression, study the sign, and practice at your pace."
+    function takeFocus() { heading.forceActiveFocus(Qt.OtherFocusReason) }
+    function selectTab(tab) {
+        shell.search = ""
+        shell.libraryTab = tab
+    }
+    function viewAll(tab) {
+        if (tab === "Pathways")
+            shell.pathway = "All topics"
+        selectTab(tab)
+        tabButtons.itemAt(tabs.indexOf(tab)).forceActiveFocus(Qt.OtherFocusReason)
+    }
+    function featured(tab, ids) {
+        const catalogue = studio.library(tab, "")
+        return ids.map(id => catalogue.find(entry => entry.id === id)).filter(entry => !!entry)
+                  .map(entry => tab === "Alphabet" ? Object.assign({}, entry, {
+                      prototype: !!studio.lesson(entry.id).asset.unreviewedPrototype
+                  }) : entry)
+    }
+
+    spacing: 14
+    Timer {
+        interval: 60000
+        running: true
+        repeat: true
+        onTriggered: page.localHour = new Date().getHours()
     }
 
     Rectangle {
         Layout.fillWidth: true
-        Layout.preferredHeight: 202
-        visible: page.home
-        radius: Theme.radius
+        implicitHeight: intro.implicitHeight + 2 * intro.anchors.margins
+        radius: page.home ? 20 : Theme.radius
+        color: page.home ? Theme.stage : Theme.tint
         clip: true
-        color: Theme.stage
+
         Image {
+            id: heroArt
+            visible: page.home && page.width >= 750
             anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            width: parent.width < 680 ? 220 : 390
-            height: 210
-            opacity: parent.width < 680 ? 0.48 : 1
-            source: "art/hero.svg"
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: Math.min(340, parent.width * 0.34)
+            source: "art/learn-hero.svg"
             fillMode: Image.PreserveAspectFit
         }
         ColumnLayout {
+            id: intro
+            anchors.top: parent.top
             anchors.left: parent.left
-            anchors.leftMargin: 27
-            anchors.verticalCenter: parent.verticalCenter
-            width: Math.min(parent.width - 44, 470)
-            spacing: 9
-            Copy { text: "Start with a phrase"; color: "#F8F3FF"; font.pixelSize: 33; font.family: "Georgia" }
+            anchors.right: heroArt.visible ? heroArt.left : parent.right
+            anchors.margins: page.home ? 25 : 20
+            spacing: 5
+
+            Copy {
+                id: heading
+                objectName: "pageHeading"
+                Layout.fillWidth: true
+                role: "title"
+                font.pixelSize: page.home ? (page.width >= 800 ? 39 : 32) : 30
+                color: page.home ? Theme.surface : Theme.ink
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                Accessible.role: Accessible.Heading
+                text: {
+                    const greeting = page.localHour < 12 ? "Good morning"
+                                   : page.localHour < 18 ? "Good afternoon" : "Good evening"
+                    const name = studio.accountName.trim()
+                    return name ? greeting + ", " + name + "." : greeting + "."
+                }
+            }
             Copy {
                 Layout.fillWidth: true
-                text: "Open “Hello” to start with an everyday greeting."
-                color: Theme.stageText
+                role: "muted"
+                color: page.home ? Theme.stageText : Theme.muted
+                text: "Keep building your ASL skills, one sign at a time."
             }
             StudioButton {
-                Layout.topMargin: 6
-                text: "Open Hello"
+                objectName: "libraryStartHello"
+                visible: page.home
+                Layout.topMargin: 10
+                quiet: true
+                selected: true
+                focusColor: Theme.surface
+                text: "Start with Hello"
+                symbol: "art/play.svg"
                 onClicked: page.shell.openLesson("hello")
             }
         }
@@ -61,36 +107,110 @@ ColumnLayout {
         id: searchBox
         objectName: "librarySearch"
         Layout.fillWidth: true
-        name: "Search the lesson library"
+        Layout.preferredHeight: 52
+        name: page.shell.libraryTab === "Discover" ? "Search the lesson catalogue" : "Search " + page.shell.libraryTab
         symbol: "art/search.svg"
-        placeholderText: "Search expressions, words, or letters"
+        placeholderText: page.shell.libraryTab === "Discover" ? "Search for a sign, word, or letter" : name
+        clearable: true
         text: page.shell.search
         onTextEdited: page.shell.search = text
+        onClearRequested: page.shell.search = ""
         Keys.onEscapePressed: function(event) {
-            clear()
             page.shell.search = ""
             event.accepted = true
         }
     }
     Flow {
         Layout.fillWidth: true
-        spacing: 7
+        spacing: 6
         Repeater {
-            model: ["Discover", "Alphabet", "Pathways", "Saved", "History", "Revision"]
+            id: tabButtons
+            model: page.tabs
             StudioButton {
                 required property string modelData
                 objectName: "library-" + modelData
                 text: modelData
                 selected: page.shell.libraryTab === modelData
                 quiet: !selected
-                onClicked: {
-                    page.shell.libraryTab = modelData
-                    searchBox.clear()
-                    page.shell.search = ""
+                onClicked: page.selectTab(modelData)
+            }
+        }
+    }
+    Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: Theme.line }
+
+    FeaturedSection {
+        visible: page.home
+        Layout.fillWidth: true
+        title: "Everyday expressions"
+        destination: "Pathways"
+        lessons: page.home ? page.featured("Discover", ["hello", "thank-you", "sorry", "yes", "no", "please"]) : []
+    }
+    FeaturedSection {
+        visible: page.home
+        Layout.fillWidth: true
+        title: "Alphabet"
+        destination: "Alphabet"
+        lessons: page.home ? page.featured("Alphabet", ["letter-a", "letter-b", "letter-c", "letter-d", "letter-e", "letter-f"]) : []
+    }
+
+    component FeaturedSection: ColumnLayout {
+        id: section
+        required property string title
+        required property string destination
+        required property var lessons
+        readonly property bool hasPrototypes: lessons.some(entry => entry.prototype)
+        spacing: 8
+
+        RowLayout {
+            Layout.fillWidth: true
+            ColumnLayout {
+                spacing: 0
+                Copy {
+                    role: "section"
+                    Accessible.role: Accessible.Heading
+                    text: section.title
+                }
+                Copy {
+                    visible: section.hasPrototypes
+                    role: "muted"
+                    font.pixelSize: 13
+                    text: "Includes prototype demonstrations"
+                }
+            }
+            Item { Layout.fillWidth: true }
+            StudioButton {
+                objectName: "libraryViewAll-" + section.destination
+                Layout.alignment: Qt.AlignTop
+                quiet: true
+                text: "View all"
+                symbol: "art/arrow.svg"
+                symbolAfter: true
+                labelColor: Theme.actionHover
+                Accessible.name: "View all " + section.title.toLowerCase()
+                onClicked: page.viewAll(section.destination)
+            }
+        }
+        GridLayout {
+            objectName: "featured-" + section.destination
+            Layout.fillWidth: true
+            columns: 3
+            columnSpacing: 12
+            rowSpacing: 8
+            Repeater {
+                model: section.lessons
+                LessonTile {
+                    required property var modelData
+                    entry: modelData
+                    featured: true
+                    objectName: "lesson-" + entry.id
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    onClicked: page.shell.openLesson(entry.id)
                 }
             }
         }
     }
+
     Flow {
         Layout.fillWidth: true
         spacing: 7
@@ -99,6 +219,7 @@ ColumnLayout {
             model: page.topics
             StudioButton {
                 required property string modelData
+                objectName: "libraryTopic-" + modelData
                 text: modelData
                 selected: page.shell.pathway === modelData
                 onClicked: page.shell.pathway = modelData
@@ -107,12 +228,13 @@ ColumnLayout {
     }
     RowLayout {
         Layout.fillWidth: true
+        visible: !page.home
         Copy {
             Layout.fillWidth: true
             text: page.shell.search ? "Search results" : ({
-                Discover: "Everyday expressions", Alphabet: "ASL alphabet", Pathways: "Lessons by topic",
+                Alphabet: "ASL alphabet", Pathways: "Lessons by topic",
                 Saved: "Saved lessons", History: "Recently opened", Revision: "Ready to review"
-            })[page.shell.libraryTab]
+            })[page.shell.libraryTab] || "Lessons"
             role: "section"
         }
         Copy {
@@ -123,12 +245,13 @@ ColumnLayout {
         }
     }
     GridLayout {
+        visible: !page.home
         Layout.fillWidth: true
         columns: width >= 850 ? 3 : width >= 510 ? 2 : 1
-        columnSpacing: 11
+        columnSpacing: 12
         rowSpacing: 10
         Repeater {
-            model: page.entries
+            model: page.home ? [] : page.entries
             LessonTile {
                 required property var modelData
                 entry: modelData
@@ -141,7 +264,7 @@ ColumnLayout {
     }
     Status {
         Layout.fillWidth: true
-        visible: !page.entries.length
+        visible: !page.home && !page.entries.length
         title: page.shell.search ? "No matching lessons" : ({
             Saved: "No saved lessons", History: "No lessons opened yet", Revision: "No revision sessions available"
         })[page.shell.libraryTab] || "No lessons here"
